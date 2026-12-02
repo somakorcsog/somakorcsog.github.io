@@ -9,14 +9,9 @@ Blog und Portfolio für meine Economics-Aufgaben. Reines HTML, CSS und JavaScrip
 
 `index.html` direkt per Doppelklick zu öffnen funktioniert nicht, weil der Browser dann `posts.json` nicht laden darf.
 
-## Interview-Video einfügen
+## Videos
 
-1. Video als MP4 exportieren.
-2. Datei umbenennen in `wu-interview.mp4`.
-3. In den Ordner `media/` legen.
-4. Seite neu laden. Der Platzhalter wird automatisch durch das Video ersetzt.
-
-Tipp: GitHub erlaubt Dateien bis 100 MB. Bei einem größeren Video lade es auf YouTube hoch (auch „nicht gelistet“ geht) und gib mir den Link.
+Videos liegen als MP4 in `media/` (GitHub erlaubt Dateien bis 100 MB). Das Interview-Video ist ein eigener Beitrag („Interview“, `media/interview.mp4`).
 
 ## Neue Aufgabe hinzufügen
 

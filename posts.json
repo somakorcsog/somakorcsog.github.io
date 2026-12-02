@@ -32,6 +32,49 @@
   },
   "posts": [
     {
+      "id": "interview-three-excursions",
+      "title": "Interview",
+      "date": "2026-11-12",
+      "categories": [
+        "Excursions & Events",
+        "Money",
+        "International"
+      ],
+      "featured": true,
+      "excerpt": "A short video interview about our three excursions: the OeNB debate, the GEWINN fair and the FMA breakfast at WU Vienna.",
+      "coverArt": {
+        "big": "3 trips",
+        "small": "One interview",
+        "tone": "sand"
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "content": [
+            "This interview is about **our three excursions** this autumn: the [debate at the Austrian National Bank (OeNB)](#post-oenb-debate-competitiveness), the [GEWINN fair](#post-gewinn-fair-2026) and the [FMA Financial Education Breakfast at WU Vienna](#post-wu-vienna-fma-breakfast). In about one and a half minutes we look back at what we heard and what stayed with us."
+          ]
+        },
+        {
+          "type": "video",
+          "src": "media/interview.mp4",
+          "poster": "media/interview.jpg",
+          "title": "Interview: our three excursions",
+          "caption": "Video interview, 12 November 2026.",
+          "portrait": true
+        },
+        {
+          "type": "notes",
+          "label": "What the interview covers",
+          "content": [
+            "- **OeNB debate:** can competitiveness, prosperity and quality of life go together? A panel of economists, politicians and journalists talked about the digital euro, China and Austria's hidden champions.",
+            "- **GEWINN fair:** the construction sector is weak, but AI is pushing investment. The outlook is not that bad: more growth and lower inflation are expected.",
+            "- **FMA breakfast at WU:** young people are more and more often targeted by scams like fake online investments. The Federal Criminal Police Office showed real examples.",
+            "- **In one sentence:** economics isn't just theory. It decides what we pay for energy, how safe our money is and what jobs we will have."
+          ]
+        }
+      ]
+    },
+    {
       "id": "money-laundering-danske-bank",
       "title": "Money Laundering: How Criminals Use a Bank",
       "date": "2026-11-05",
@@ -345,14 +388,14 @@
     },
     {
       "id": "wu-vienna-fma-breakfast",
-      "title": "Visit to WU Vienna: FMA Breakfast & Classmate Interview",
+      "title": "Visit to WU Vienna: FMA Financial Education Breakfast",
       "date": "2026-11-06",
       "categories": [
         "Excursions & Events",
         "Money"
       ],
       "featured": true,
-      "excerpt": "We attended the 3rd Financial Education Breakfast of WU Vienna and the Austrian Financial Market Authority (FMA), all about financial fraud. Afterwards I interviewed a classmate about what we learned.",
+      "excerpt": "We attended the 3rd Financial Education Breakfast of WU Vienna and the Austrian Financial Market Authority (FMA), all about financial fraud.",
       "blocks": [
         {
           "type": "text",
@@ -392,13 +435,6 @@
             "- **10:20** _On the trail of fraud:_ what students can (and should) recognise. Alexander Pittesser (BHAK10, WU Vienna)",
             "- **11:00** Discussion with rolls and refreshments"
           ]
-        },
-        {
-          "type": "video",
-          "src": "media/wu-interview.mp4",
-          "poster": "",
-          "title": "Classmate interview: our day at WU Vienna",
-          "caption": "After the event I filmed a short interview with a classmate about our impressions."
         }
       ],
       "coverArt": {
@@ -894,6 +930,10 @@
       {
         "label": "Page transitions",
         "text": "Add soft transitions between pages, like apps on the iPhone. Show me a preview first, then I decide."
+      },
+      {
+        "label": "Interview video",
+        "text": "Cut my separate interview clips into one video, put them in a good order and trim them well. Upload it as a completely new assignment called \"Interview\", dated 12 November 2026, and say that the interview is about our three excursions."
       }
     ]
   },
@@ -1190,6 +1230,42 @@
         "answer": 1,
         "explain": "Shell companies were used in the Danske Bank case.",
         "post": "money-laundering-danske-bank"
+      },
+      {
+        "q": "Which topic was debated at the OeNB?",
+        "options": [
+          "Whether competitiveness, prosperity and quality of life go together",
+          "How to open a bank account",
+          "The history of the schilling",
+          "Football club finances"
+        ],
+        "answer": 0,
+        "explain": "The OeNB panel discussed whether competitiveness, prosperity and quality of life can go together.",
+        "post": "interview-three-excursions"
+      },
+      {
+        "q": "What was said at the GEWINN fair about the economic outlook?",
+        "options": [
+          "A deep recession is certain",
+          "More growth and lower inflation are expected",
+          "Inflation will double",
+          "AI will stop all investment"
+        ],
+        "answer": 1,
+        "explain": "Despite a weak construction sector, the outlook was more growth and lower inflation, with AI pushing investment.",
+        "post": "interview-three-excursions"
+      },
+      {
+        "q": "Which group was shown to be increasingly targeted by investment scams at the FMA breakfast?",
+        "options": [
+          "Pensioners only",
+          "Banks",
+          "Young people",
+          "Large companies"
+        ],
+        "answer": 2,
+        "explain": "Young people are more and more often targeted, for example by fake online investments.",
+        "post": "interview-three-excursions"
       }
     ]
   }

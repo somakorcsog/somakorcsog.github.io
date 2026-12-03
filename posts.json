@@ -6,7 +6,7 @@
     "city": "Vienna",
     "schoolYear": "2026/2027",
     "subject": "Economics",
-    "intro": "Assignments, interviews, podcasts and presentations from my Economics class. Markets, money, business cycles and what we learned outside the classroom.",
+    "intro": "Assignments, interviews, podcasts and presentations from my Economics class, about markets, money, business cycles and our excursions.",
     "about": [
       "Hi, I'm **Soma**. This is my portfolio for Economics class in the school year 2026/2027.",
       "",
@@ -213,7 +213,7 @@
         },
         {
           "type": "quote",
-          "content": "Hype is not a strategy."
+          "content": "Don't buy a coin just because everyone is talking about it."
         },
         {
           "type": "quiz",
@@ -336,7 +336,7 @@
           "type": "notes",
           "label": "Conclusion",
           "content": [
-            "Overall, things don't look too bad: there will be more growth and less inflation. But there are big challenges. Companies have to become more dynamic, Europe has to respond to cheap imports from China, and in the EU society is more equal than in the USA or China."
+            "Overall, things don't look too bad: there will be more growth and less inflation. Still, companies have to become more dynamic and Europe has to respond to cheap imports from China. One plus for the EU: society there is more equal than in the USA or China."
           ]
         },
         {
@@ -414,13 +414,13 @@
         },
         {
           "type": "heading",
-          "text": "FMA Focus Area"
+          "text": "What the FMA focused on"
         },
         {
           "type": "text",
           "content": [
             "### Topic: financial fraud",
-            "How can you tell serious financial offers from dubious ones? This question no longer affects only adults. **Young people are more and more often targeted by fraudsters.** That is why this breakfast focused on **financial fraud**: experts showed current developments and how students can learn to recognise scams.",
+            "Telling serious financial offers from dubious ones is not only a problem for adults anymore: **young people are more and more often targeted by fraudsters.** That is why this breakfast focused on **financial fraud**: experts showed current developments and how students can learn to recognise scams.",
             "",
             "The event is based on a cooperation between WU and the FMA: the FMA's series **\"Reden wir über Geld\"** (\"Let's talk about money\") is turned into teaching material for schools by WU."
           ]
@@ -939,12 +939,16 @@
       {
         "label": "Interview video",
         "text": "Cut my separate interview clips into one video, put them in a good order and trim them well. Upload it as a completely new assignment called \"Interview\", dated 12 November 2026, and say that the interview is about our three excursions."
+      },
+      {
+        "label": "Less AI-looking",
+        "text": "Check the site with my new skills and agents. Make the design look less AI-made and rewrite texts that sound too much like AI."
       }
     ]
   },
   "challenge": {
     "title": "Economics Challenge",
-    "intro": "Bored, or want to test what you know? Ten quick questions from my assignments. Answer fast for more points.",
+    "intro": "Ten quick questions from my assignments.",
     "seconds": 20,
     "rounds": 10,
     "questions": [

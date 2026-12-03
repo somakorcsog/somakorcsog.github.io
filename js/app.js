@@ -207,7 +207,8 @@
   function schoolLine() { var s = state.data.site || {}; return s.school ? s.school + (s.city ? ", " + s.city : "") : ""; }
   function pageHead(kicker, title, sub, accent) {
     var dup = kicker && title.toLowerCase().indexOf(kicker.toLowerCase()) === 0;
-    return '<header class="page-head container">' + (kicker && !dup ? '<div class="eyebrow">' + esc(kicker) + "</div>" : "") + "<h1>" + esc(title) + (accent ? ' <span class="accent">' + esc(accent) + "</span>" : "") + "</h1>" + (sub ? "<p>" + esc(sub) + "</p>" : "") + "</header>";
+    var full = (title + (accent ? " " + accent : "")).replace(/\.\s*$/, "");
+    return '<header class="page-head container">' + "<h1>" + esc(full) + "</h1>" + (sub ? "<p>" + esc(sub) + "</p>" : "") + "</header>";
   }
   function stat(n, label) { return '<div class="stat"><div class="num">' + n + '</div><div class="lbl">' + esc(label) + "</div></div>"; }
 
@@ -220,27 +221,24 @@
       '<div class="home-hero-text"><div class="hero-kicker">' + esc("School year " + (site.schoolYear || "")) + "</div>" +
       "<h1><span class=\"sr-only\">Economics.</span><span class=\"hero-word\" aria-hidden=\"true\">" + "Economics.".split("").map(function (ch) { return '<span class="ch" aria-hidden="true">' + ch + "</span>"; }).join("") + "</span><span class=\"hero-name\">" + esc(site.author ? "with " + site.author + "." : "") + "</span></h1>" +
       '<p class="hero-sub">Assignments, videos, interviews and excursions from my Economics class.</p>' +
-      '<p class="hero-note"><span class="live-dot" aria-hidden="true"></span>Updated regularly' + (lastUpdated() ? '<span class="hero-note-sep" aria-hidden="true">·</span><span class="hero-note-date">Last updated ' + esc(lastUpdated()) + "</span>" : "") + "</p>" +
+      (lastUpdated() ? '<p class="hero-updated">Last updated ' + esc(lastUpdated()) + "</p>" : "") +
       '<div class="hero-actions"><a class="btn" href="#posts">View all assignments</a>' +
       (all[0] ? '<a class="link" href="#post-' + esc(all[0].id) + '">Read the latest</a>' : "") + "</div></div>" +
-      '<aside class="glance" aria-label="At a glance"><div class="glance-title"><span>At a glance</span><span class="glance-clock"><span class="live-dot" aria-hidden="true"></span>Vienna <span id="vienna-time">' + viennaTime() + "</span></span></div>" +
+      '<aside class="glance" aria-label="At a glance"><div class="glance-title"><span>At a glance</span><span class="glance-clock">Vienna <span id="vienna-time">' + viennaTime() + "</span></span></div>" +
       '<div class="glance-stats">' + stat(all.length, "Assignments") + stat(all.filter(function (p) { return (p.categories || []).indexOf("Excursions & Events") > -1 && p.countAsExcursion !== false; }).length, "Excursions") + stat(all.filter(hasVideo).length, "Videos") + stat((d.glossary || []).length, "Key terms") + "</div>" +
       '<dl class="facts">' + (schoolLine() ? "<div><dt>School</dt><dd>" + esc(schoolLine()) + "</dd></div>" : "") +
 "</dl></aside></section></div>";
 
-    h += '<section class="home-block container"><div class="block-head"><h2>Latest <span class="accent">assignments.</span></h2><a class="link" href="#posts">See all ' + all.length + "</a></div>" +
-      '<div class="tiles three">' + latest.map(tile).join("") + "</div>" +
-      '<nav class="topic-row" aria-label="Topics"><span class="topic-row-label">Browse by topic</span>' + topics().map(function (cat) {
-        return '<a href="#topic-' + slug(cat) + '">' + esc(cat) + '<span>' + (c[cat] || 0) + "</span></a>";
-      }).join("") + "</nav></section>";
+    h += '<section class="home-block container"><div class="block-head"><h2>Latest assignments</h2><a class="link" href="#posts">See all ' + all.length + "</a></div>" +
+      '<div class="rows">' + latest.map(row).join("") + "</div>" +
+      '<nav class="topic-row" aria-label="Topics"><span class="topic-row-label">Topics:</span>' + topics().map(function (cat) {
+        return '<a href="#topic-' + slug(cat) + '">' + esc(cat) + ' <span>' + (c[cat] || 0) + "</span></a>";
+      }).join('<span class="topic-sep" aria-hidden="true">·</span>') + "</nav></section>";
 
-    h += '<section class="home-block container"><div class="block-head"><h2>More to <span class="accent">explore.</span></h2></div><div class="trio">' +
-      (d.challenge ? '<a class="promo dark" href="#quiz"><div class="eyebrow">Quiz</div><h3>Bored? Test yourself in ' + (d.challenge.rounds || 10) + ' quick questions.</h3><span class="link">Play the challenge</span></a>' : "") +
-      '<a class="promo term-promo" href="#glossary"><div class="eyebrow">Key term <span class="term-count" id="term-count"></span></div><div class="term-rot" id="term-rot" aria-live="off"><h3>' + (d.glossary || []).length + ' key terms, explained in one sentence.</h3></div><span class="link">See all ' + (d.glossary || []).length + " key terms</span></a>" +
-      (mo && mo.prompts ? '<a class="promo" href="#making-of"><div class="eyebrow">How it was made</div><h3>Built with ' + mo.prompts.length + ' prompts, not code.</h3><span class="link">See the prompts</span></a>' : "") +
-      "</div></section>";
+    h += '<section class="home-block container"><p class="also">Also on this site: ' +
+      (d.challenge ? '<a href="#quiz">the quiz</a> · ' : "") + '<a href="#glossary">' + (d.glossary || []).length + " key terms</a>" +
+      (mo && mo.prompts ? ' · <a href="#making-of">how I built it</a>' : "") + "</p></section>";
     app.innerHTML = h;
-    countUp();
     startHomeFx();
   }
 
@@ -259,64 +257,12 @@
     var clock = document.getElementById("vienna-time");
     if (clock) { var ci = setInterval(function () { clock.textContent = viennaTime(); }, 1000); fx.push(function () { clearInterval(ci); }); }
 
-    // rotating key term
-    var g = (state.data.glossary || []).slice(), rot = document.getElementById("term-rot"), cnt = document.getElementById("term-count");
-    if (rot && g.length) {
-      var order = g.map(function (_, i) { return i; }).sort(function () { return Math.random() - .5; }), gi = 0;
-      var show = function () {
-        var t = g[order[gi % order.length]]; gi++;
-        rot.innerHTML = "<h3>" + esc(t.term) + "</h3><p>" + esc(t.definition) + "</p>";
-        if (!reduce && rot.animate) [].forEach.call(rot.children, function (el, n) {
-          el.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 550, delay: n * 80, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
-        });
-        if (cnt) cnt.textContent = "· " + (((gi - 1) % order.length) + 1) + " of " + order.length;
-      };
-      show();
-      var paused = false, promo = rot.closest(".promo");
-      promo.addEventListener("pointerenter", function () { paused = true; });
-      promo.addEventListener("pointerleave", function () { paused = false; });
-      promo.addEventListener("focusin", function () { paused = true; });
-      promo.addEventListener("focusout", function () { paused = false; });
-      if (!reduce) {
-        var ti = setInterval(function () { if (!paused && !document.hidden) show(); }, 6000);
-        fx.push(function () { clearInterval(ti); });
-      }
-    }
-
     if (reduce) return;
-
-    // hero letters react to the mouse
-    var word = document.querySelector(".hero-word"), chars = word ? [].slice.call(word.querySelectorAll(".ch")) : [];
-    var hero = document.querySelector(".hero-wrap");
-    if (fine && hero && chars.length) {
-      var lraf = 0, mx = -9999, my = -9999;
-      var apply = function () {
-        lraf = 0;
-        var wr = word.getBoundingClientRect();
-        chars.forEach(function (c) {
-          var dx = mx - (wr.left + c.offsetLeft + c.offsetWidth / 2), dy = my - (wr.top + c.offsetTop + c.offsetHeight / 2);
-          var k = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / 180);
-          c.style.transform = k ? "translateY(" + (-k * 10).toFixed(1) + "px)" : "";
-          c.style.color = k > .45 ? "var(--accent)" : "";
-        });
-      };
-      var lm = function (e) { mx = e.clientX; my = e.clientY; if (!lraf) lraf = requestAnimationFrame(apply); };
-      var ll = function () { mx = my = -9999; if (!lraf) lraf = requestAnimationFrame(apply); };
-      hero.addEventListener("pointermove", lm); hero.addEventListener("pointerleave", ll);
-      fx.push(function () { hero.removeEventListener("pointermove", lm); hero.removeEventListener("pointerleave", ll); cancelAnimationFrame(lraf); });
-    }
-
-    // magnetic main button
-    var mb = document.querySelector(".home-hero .btn");
-    if (fine && mb) {
-      var bm = function (e) { var r = mb.getBoundingClientRect(); mb.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * .18).toFixed(1) + "px," + ((e.clientY - r.top - r.height / 2) * .3).toFixed(1) + "px)"; };
-      var bl = function () { mb.style.transform = ""; };
-      mb.addEventListener("pointermove", bm); mb.addEventListener("pointerleave", bl);
-    }
 
     // living market lines in the hero background
     var cv = document.getElementById("hero-field");
-    if (fine && cv && cv.getContext) {
+    var hero = document.querySelector(".hero-wrap");
+    if (fine && hero && cv && cv.getContext) {
       var ctx = cv.getContext("2d"), W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1), raf = 0, visible = true, t = 0;
       var px = -9999, py = -9999, ripples = [], over = false, sp = 0, last = 0;
       var lines = [0, 1, 2].map(function (i) { return { y: .32 + i * .2, amp: 18 + i * 8, sp: .00018 + i * .00007, ph: Math.random() * 10, f: .0042 - i * .0008, a: .16 - i * .035 }; });
@@ -356,20 +302,6 @@
       kick();
       fx.push(function () { cancelAnimationFrame(raf); raf = 0; visible = false; ro.disconnect(); io.disconnect(); mo.disconnect(); if (mq.removeEventListener) mq.removeEventListener("change", mqf); hero.removeEventListener("pointermove", pm); hero.removeEventListener("pointerleave", pl); hero.removeEventListener("pointerdown", pd); document.removeEventListener("visibilitychange", vis); });
     }
-  }
-
-  function countUp() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    app.querySelectorAll(".glance .num").forEach(function (el) {
-      var target = parseInt(el.textContent, 10), t0 = performance.now() + 250;
-      if (!target) return;
-      el.textContent = "0";
-      (function step(now) {
-        var k = Math.max(0, Math.min(1, (now - t0) / 1200));
-        el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
-        if (k < 1) requestAnimationFrame(step);
-      })(t0);
-    });
   }
 
   /* ---------- assignments ---------- */
@@ -602,13 +534,7 @@
 
   /* ---------- interactions ---------- */
   var revealIO = null;
-  document.addEventListener("pointermove", function (e) {
-    var g = e.target && e.target.closest && e.target.closest(".glance");
-    if (!g || e.pointerType !== "mouse") return;
-    var r = g.getBoundingClientRect();
-    g.style.setProperty("--mx", (e.clientX - r.left) + "px");
-    g.style.setProperty("--my", (e.clientY - r.top) + "px");
-  }, { passive: true });
+
 
   function setupReveal() {
     if (revealIO) { revealIO.disconnect(); revealIO = null; }
@@ -791,7 +717,7 @@
     var site = state.data.site || {};
     document.title = "Feedback · " + (site.title || "Economics");
     var types = ["Bug", "Slow or laggy", "Idea", "Other"];
-    app.innerHTML = pageHead("Feedback", "Found a bug", "Something not working, loading slowly, or a suggestion to make the site better? Send it here and it goes straight to me.", "or an idea?") +
+    app.innerHTML = pageHead("Feedback", "Found a bug", "Is something broken or slow, or do you have an idea for the site? Write it here and it comes straight to me.", "or an idea?") +
       '<div class="container"><form class="feedback" id="feedback-form" novalidate>' +
       '<fieldset class="fb-types"><legend>What is it about?</legend>' + types.map(function (t, i) {
         return '<label class="fb-chip"><input type="radio" name="type" value="' + esc(t) + '"' + (i === 0 ? " checked" : "") + "><span>" + esc(t) + "</span></label>";
@@ -819,7 +745,7 @@
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json().catch(function () { return {}; }); })
         .then(function (res) {
           if (res && (res.success === false || res.success === "false")) throw new Error(res.message || "failed");
-          form.innerHTML = '<div class="fb-done"><div class="game-verdict ok">Thank you!</div><p>Your feedback was sent. I read every message.</p><a class="link" href="#home">Back to the home page</a></div>';
+          form.innerHTML = '<div class="fb-done"><div class="game-verdict ok">Thank you!</div><p>Your feedback was sent.</p><a class="link" href="#home">Back to the home page</a></div>';
         })
         .catch(function () { btn.disabled = false; status.textContent = "Sending didn't work. Please try again in a moment."; status.classList.add("err"); });
     });

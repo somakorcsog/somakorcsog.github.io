@@ -810,11 +810,12 @@
       if (!msg) { status.textContent = "Please write a short message first."; status.classList.add("err"); form.elements.message.focus(); return; }
       if (mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { status.textContent = "That email address doesn't look right."; status.classList.add("err"); form.elements.email.focus(); return; }
       if (fd.get("_honey")) return;
-      if (!site.feedbackEndpoint) { status.textContent = "Feedback is not set up yet."; status.classList.add("err"); return; }
+      var endpoint = site.feedbackEndpoint || (site.feedbackKey ? "https://formsubmit.co/ajax/" + atob(site.feedbackKey).split("").reverse().join("") : "");
+      if (!endpoint) { status.textContent = "Feedback is not set up yet."; status.classList.add("err"); return; }
       btn.disabled = true; status.textContent = "Sending…";
       var body = { _subject: "Website feedback: " + fd.get("type"), _template: "table", _captcha: "false", type: fd.get("type"), message: msg, name: String(fd.get("name") || "").trim() || "(not given)", page: location.href };
       if (mail) { body.email = mail; body._replyto = mail; }
-      fetch(site.feedbackEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) })
+      fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json().catch(function () { return {}; }); })
         .then(function (res) {
           if (res && (res.success === false || res.success === "false")) throw new Error(res.message || "failed");

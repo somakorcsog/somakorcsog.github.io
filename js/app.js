@@ -224,7 +224,7 @@
       '<div class="hero-actions"><a class="btn" href="#posts">View all assignments</a>' +
       (all[0] ? '<a class="link" href="#post-' + esc(all[0].id) + '">Read the latest</a>' : "") + "</div></div>" +
       '<aside class="glance" aria-label="At a glance"><div class="glance-title"><span>At a glance</span><span class="glance-clock"><span class="live-dot" aria-hidden="true"></span>Vienna <span id="vienna-time">' + viennaTime() + "</span></span></div>" +
-      '<div class="glance-stats">' + stat(all.length, "Assignments") + stat(c["Excursions & Events"] || 0, "Excursions") + stat(all.filter(hasVideo).length, "Videos") + stat((d.glossary || []).length, "Key terms") + "</div>" +
+      '<div class="glance-stats">' + stat(all.length, "Assignments") + stat(all.filter(function (p) { return (p.categories || []).indexOf("Excursions & Events") > -1 && p.countAsExcursion !== false; }).length, "Excursions") + stat(all.filter(hasVideo).length, "Videos") + stat((d.glossary || []).length, "Key terms") + "</div>" +
       '<dl class="facts">' + (schoolLine() ? "<div><dt>School</dt><dd>" + esc(schoolLine()) + "</dd></div>" : "") +
 "</dl></aside></section></div>";
 

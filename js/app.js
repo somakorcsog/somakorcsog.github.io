@@ -67,6 +67,10 @@
     (post.blocks || []).forEach(function (b) { if (b.content) words += toText(b.content).split(/\s+/).length; });
     return Math.max(1, Math.round(words / 200));
   }
+  function metaLength(post) {
+    var v = (post.blocks || []).filter(function (b) { return b.type === "video" && b.duration; })[0];
+    return v ? esc(v.duration) + " min video" : readingTime(post) + " min read";
+  }
   function posts() {
     return (state.data.posts || []).filter(function (p) { return !p.draft; }).slice().sort(function (a, b) {
       return String(b.date).localeCompare(String(a.date)) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
@@ -114,7 +118,8 @@
         if (!b.src) return '<figure class="media"><div class="media-frame">' + placeholder(b.title || "Video coming soon", "", "The video will be added soon.") + "</div>" + caption(b) + "</figure>";
         return '<figure class="media"><div class="media-frame' + (portrait ? " portrait" : "") + '" data-video>' +
           '<video controls playsinline preload="metadata"' + (b.poster ? ' poster="' + esc(b.poster) + '"' : "") + ">" +
-          '<source src="' + esc(b.src) + '" type="' + (/\.webm$/i.test(b.src) ? "video/webm" : "video/mp4") + '"></video>' +
+          '<source src="' + esc(b.src) + '" type="' + (/\.webm$/i.test(b.src) ? "video/webm" : "video/mp4") + '">' +
+          (b.captions ? '<track kind="captions" srclang="en" label="English" src="' + esc(b.captions) + '" default>' : "") + "</video>" +
           "<template>" + placeholder(b.title || "Video coming soon", "", "The video will be added soon.") + "</template></div>" + caption(b) + "</figure>";
       case "youtube":
         var id = youtubeId(b.url || b.src);
@@ -143,7 +148,7 @@
           (b.questions || []).map(function (q, i) {
             return '<div class="q" data-answer="' + q.answer + '"><div class="q-text">' + (i + 1) + ". " + esc(q.q) + '</div><div class="q-options">' +
               q.options.map(function (o, j) { return '<button type="button" class="q-opt" data-i="' + j + '">' + esc(o) + "</button>"; }).join("") +
-              '</div><div class="q-explain" hidden>' + esc(q.explain || "") + "</div></div>";
+              '</div><div class="q-explain" role="status" tabindex="-1" hidden>' + esc(q.explain || "") + "</div></div>";
           }).join("") + "</section>";
       default: return b.content ? '<div class="prose">' + markdown(b.content) + "</div>" : "";
     }
@@ -167,11 +172,13 @@
             var pick = parseInt(btn.getAttribute("data-i"), 10);
             q.querySelectorAll(".q-opt").forEach(function (b2) {
               b2.disabled = true;
-              if (parseInt(b2.getAttribute("data-i"), 10) === ans) b2.classList.add("correct");
+              if (parseInt(b2.getAttribute("data-i"), 10) === ans) { b2.classList.add("correct"); b2.insertAdjacentHTML("beforeend", '<span class="sr-only"> (correct answer)</span>'); }
             });
-            if (pick !== ans) btn.classList.add("wrong"); else right++;
+            if (pick !== ans) { btn.classList.add("wrong"); btn.insertAdjacentHTML("beforeend", '<span class="sr-only"> (your answer, wrong)</span>'); } else right++;
             done++;
-            q.querySelector(".q-explain").hidden = false;
+            var ex = q.querySelector(".q-explain");
+            ex.hidden = false; ex.insertAdjacentHTML("afterbegin", "<strong>" + (pick === ans ? "Correct. " : "Not quite. ") + "</strong>");
+            ex.focus({ preventScroll: true });
             score.textContent = done === qs.length ? "You got " + right + " of " + qs.length + " right" + (right === qs.length ? ". Perfect!" : "") : done + " of " + qs.length + " answered";
           });
         });
@@ -211,7 +218,7 @@
     var mo = d.makingOf;
     var h = '<div class="hero-wrap"><canvas class="hero-field" id="hero-field" aria-hidden="true"></canvas><section class="home-hero container">' +
       '<div class="home-hero-text"><div class="hero-kicker">' + esc("School year " + (site.schoolYear || "")) + "</div>" +
-      "<h1><span class=\"hero-word\" aria-label=\"Economics.\">" + "Economics.".split("").map(function (ch) { return '<span class="ch" aria-hidden="true">' + ch + "</span>"; }).join("") + "</span><span class=\"hero-name\">" + esc(site.author ? "with " + site.author + "." : "") + "</span></h1>" +
+      "<h1><span class=\"sr-only\">Economics.</span><span class=\"hero-word\" aria-hidden=\"true\">" + "Economics.".split("").map(function (ch) { return '<span class="ch" aria-hidden="true">' + ch + "</span>"; }).join("") + "</span><span class=\"hero-name\">" + esc(site.author ? "with " + site.author + "." : "") + "</span></h1>" +
       '<p class="hero-sub">Assignments, videos, interviews and excursions from my Economics class.</p>' +
       '<p class="hero-note"><span class="live-dot" aria-hidden="true"></span>Updated regularly' + (lastUpdated() ? '<span class="hero-note-sep" aria-hidden="true">·</span><span class="hero-note-date">Last updated ' + esc(lastUpdated()) + "</span>" : "") + "</p>" +
       '<div class="hero-actions"><a class="btn" href="#posts">View all assignments</a>' +
@@ -258,17 +265,22 @@
       var order = g.map(function (_, i) { return i; }).sort(function () { return Math.random() - .5; }), gi = 0;
       var show = function () {
         var t = g[order[gi % order.length]]; gi++;
-        rot.classList.remove("in"); void rot.offsetWidth;
         rot.innerHTML = "<h3>" + esc(t.term) + "</h3><p>" + esc(t.definition) + "</p>";
-        rot.classList.add("in");
+        if (!reduce && rot.animate) [].forEach.call(rot.children, function (el, n) {
+          el.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 550, delay: n * 80, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
+        });
         if (cnt) cnt.textContent = "· " + (((gi - 1) % order.length) + 1) + " of " + order.length;
       };
       show();
       var paused = false, promo = rot.closest(".promo");
       promo.addEventListener("pointerenter", function () { paused = true; });
       promo.addEventListener("pointerleave", function () { paused = false; });
-      var ti = setInterval(function () { if (!paused && !document.hidden) show(); }, 6000);
-      fx.push(function () { clearInterval(ti); });
+      promo.addEventListener("focusin", function () { paused = true; });
+      promo.addEventListener("focusout", function () { paused = false; });
+      if (!reduce) {
+        var ti = setInterval(function () { if (!paused && !document.hidden) show(); }, 6000);
+        fx.push(function () { clearInterval(ti); });
+      }
     }
 
     if (reduce) return;
@@ -304,7 +316,7 @@
 
     // living market lines in the hero background
     var cv = document.getElementById("hero-field");
-    if (cv && cv.getContext) {
+    if (fine && cv && cv.getContext) {
       var ctx = cv.getContext("2d"), W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1), raf = 0, visible = true, t = 0;
       var px = -9999, py = -9999, ripples = [], over = false, sp = 0, last = 0;
       var lines = [0, 1, 2].map(function (i) { return { y: .32 + i * .2, amp: 18 + i * 8, sp: .00018 + i * .00007, ph: Math.random() * 10, f: .0042 - i * .0008, a: .16 - i * .035 }; });
@@ -566,7 +578,7 @@
     app.innerHTML = '<article><header class="article-head container"><a class="back" href="#posts">All assignments</a>' +
       '<div class="tile-topics">' + esc((post.categories || []).join(" · ")) + "</div><h1>" + esc(post.title) + "</h1>" +
       (post.excerpt ? '<p class="lead">' + esc(post.excerpt) + "</p>" : "") +
-      '<div class="meta">' + formatDate(post.date) + " · " + readingTime(post) + " min read</div></header>" +
+      '<div class="meta">' + formatDate(post.date) + " · " + metaLength(post) + "</div></header>" +
       (showCover ? '<div class="article-cover container">' + cover(post) + "</div>" : "") +
       '<div class="article-body container">' + (post.blocks || []).map(renderBlock).join("") + "</div></article>" +
       '<nav class="post-nav container" aria-label="More assignments">' +
@@ -615,31 +627,10 @@
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     pending.forEach(function (el) { revealIO.observe(el); });
   }
-  function setupReveal_unused() {
-    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var vh = window.innerHeight;
-
-    // Count-up numbers
-    var nums = app.querySelectorAll("[data-count]");
-    var io2 = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        io2.unobserve(e.target);
-        var target = parseInt(e.target.getAttribute("data-count"), 10), start = performance.now();
-        (function step(now) {
-          var k = Math.min(1, (now - start) / 900);
-          e.target.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
-          if (k < 1) requestAnimationFrame(step);
-        })(start);
-      });
-    }, { threshold: 0.5 });
-    nums.forEach(function (n) { if (n.getBoundingClientRect().top > vh) io2.observe(n); });
-  }
-
   function setupChrome() {
     var site = state.data.site || {};
     var t = site.title || "Economics";
-    document.getElementById("site-title").textContent = t;
+    document.getElementById("site-title").innerHTML = '<span class="long">' + esc(t) + '</span><span class="short">Economics</span>';
     document.getElementById("footer-title").textContent = t;
     document.querySelectorAll('a[href="#home"]').forEach(function (a) {
       a.addEventListener("click", function () { var h = location.hash; if (!h || h === "#home") window.scrollTo({ top: 0, behavior: "smooth" }); });
@@ -648,8 +639,15 @@
     document.getElementById("footer-topics").innerHTML = topics().map(function (c) { return '<a href="#topic-' + slug(c) + '">' + esc(c) + "</a>"; }).join("");
 
     var mb = document.getElementById("menu-btn"), mm = document.getElementById("mobile-menu");
-    mb.addEventListener("click", function () { mm.hidden = !mm.hidden; mb.setAttribute("aria-expanded", String(!mm.hidden)); });
-    mm.addEventListener("click", function (e) { if (e.target.closest("a")) { mm.hidden = true; mb.setAttribute("aria-expanded", "false"); } });
+    var ICON_OPEN = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6h14M2 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+    var ICON_CLOSE = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+    setMenu = function (open) {
+      mm.hidden = !open; mb.setAttribute("aria-expanded", String(open));
+      mb.setAttribute("aria-label", open ? "Close menu" : "Open menu"); mb.innerHTML = open ? ICON_CLOSE : ICON_OPEN;
+    };
+    mb.addEventListener("click", function () { setMenu(mm.hidden); });
+    mm.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !mm.hidden) { setMenu(false); mb.focus(); } });
 
     var root = document.documentElement, saved = null;
     try { saved = localStorage.getItem("theme"); } catch (e) {}
@@ -673,6 +671,8 @@
   }
 
 
+  var setMenu = function () {};
+
   /* ---------- Economics Challenge (quiz game) ---------- */
   var game = null;
   function stopChallengeTimer() { if (game && game.timer) { cancelAnimationFrame(game.timer); game.timer = null; } }
@@ -694,6 +694,7 @@
       '<div class="container"><div class="game" id="game"><div class="game-intro">' +
       '<div class="game-rules"><div><strong>' + (c.rounds || 10) + '</strong><span>questions</span></div><div><strong>' + (c.seconds || 20) + ' s</strong><span>per question</span></div><div><strong>1,000</strong><span>points max each</span></div><div><strong>' + (best ? best.toLocaleString("en") : "–") + '</strong><span>your best</span></div></div>' +
       '<p class="game-hint">Faster answers score more points, and a streak of correct answers earns a bonus. You can also answer with the keys 1 to 4.</p>' +
+      '<label class="game-relax"><input type="checkbox" id="game-relax"' + (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? " checked" : "") + '> Relaxed mode: no timer</label>' +
       '<button type="button" class="btn game-start" id="game-start">Start the challenge</button></div></div></div>';
     document.getElementById("game-start").addEventListener("click", startGame);
   }
@@ -704,23 +705,26 @@
       var order = shuffle(q.options.map(function (_, i) { return i; }));
       return { q: q.q, options: order.map(function (i) { return q.options[i]; }), answer: order.indexOf(q.answer), explain: q.explain, post: q.post };
     });
-    game = { qs: pool, i: 0, score: 0, streak: 0, right: 0, missed: [], secs: c.seconds || 20, timer: null, locked: false, left: 1 };
+    var rx = document.getElementById("game-relax"), relaxed = rx ? rx.checked : (game && game.relaxed);
+    game = { qs: pool, i: 0, score: 0, streak: 0, right: 0, missed: [], secs: c.seconds || 20, timer: null, locked: false, left: 1, relaxed: !!relaxed };
     showQuestion();
   }
 
   function showQuestion() {
     var g = game, q = g.qs[g.i], box = document.getElementById("game");
     if (!box) return;
-    g.locked = false; g.left = 1;
+    g.locked = false; g.left = g.relaxed ? 0.5 : 1;
     box.innerHTML = '<div class="game-top"><span>Question ' + (g.i + 1) + " of " + g.qs.length + '</span><span class="game-streak" id="game-streak">' + (g.streak >= 2 ? g.streak + " in a row" : "") + '</span><span class="game-score">' + g.score.toLocaleString("en") + " pts</span></div>" +
-      '<div class="game-timer"><div class="game-timer-track"><div class="game-timer-bar" id="game-bar"></div></div><span id="game-secs">' + g.secs + "</span></div>" +
-      '<h2 class="game-q">' + esc(q.q) + "</h2>" +
+      (g.relaxed ? "" : '<div class="game-timer"><div class="game-timer-track"><div class="game-timer-bar" id="game-bar"></div></div><span id="game-secs">' + g.secs + "</span></div>") +
+      '<h2 class="game-q" tabindex="-1">' + esc(q.q) + "</h2>" +
       '<div class="game-answers">' + q.options.map(function (o, k) {
         return '<button type="button" class="game-a a' + k + '" data-k="' + k + '"><span class="game-letter">' + LETTERS[k] + "</span><span>" + esc(o) + "</span></button>";
       }).join("") + "</div>" +
-      '<div class="game-after" id="game-after" hidden></div>';
+      '<div class="sr-only" role="status" id="game-live"></div><div class="game-after" id="game-after" hidden></div>';
     box.querySelectorAll(".game-a").forEach(function (b) { b.addEventListener("click", function () { answer(parseInt(b.getAttribute("data-k"), 10)); }); });
     gameIntoView();
+    box.querySelector(".game-q").focus({ preventScroll: true });
+    if (g.relaxed) return;
     var t0 = performance.now(), total = g.secs * 1000, bar = document.getElementById("game-bar"), sec = document.getElementById("game-secs");
     (function tick(now) {
       if (game !== g || g.locked) return;
@@ -754,6 +758,8 @@
     after.innerHTML = '<div class="game-verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "Correct! +" + pts.toLocaleString("en") : (k === -1 ? "Time's up" : "Not quite")) + "</div>" +
       "<p>" + esc(q.explain || "") + (post ? ' <a class="link" href="#post-' + esc(post.id) + '" target="_blank" rel="noopener">From: ' + esc(post.title) + "</a>" : "") + "</p>" +
       '<button type="button" class="btn" id="game-next">' + (g.i + 1 < g.qs.length ? "Next question" : "See my result") + "</button>";
+    var live = document.getElementById("game-live");
+    if (live) live.textContent = (ok ? "Correct! Plus " + pts + " points." : (k === -1 ? "Time's up." : "Not quite.")) + " The answer is: " + q.options[q.answer] + ".";
     var top = box.querySelector(".game-score"); if (top) top.textContent = g.score.toLocaleString("en") + " pts";
     var st = document.getElementById("game-streak"); if (st) st.textContent = g.streak >= 2 ? g.streak + " in a row" : "";
     var next = document.getElementById("game-next"); next.focus({ preventScroll: true });
@@ -821,7 +827,7 @@
   function route() {
     var h = decodeURIComponent(location.hash.replace(/^#/, ""));
     var page = "home";
-    stopChallengeTimer(); game = null; stopHomeFx(); state.glossaryLetter = "";
+    stopChallengeTimer(); game = null; stopHomeFx(); state.glossaryLetter = ""; setMenu(false);
     document.title = (state.data.site && state.data.site.title) || "Economics";
     if (h.indexOf("post-") === 0) { page = "posts"; renderPost(h.slice(5)); }
     else if (h === "making-of") { page = "making-of"; renderMakingOf(); }
@@ -838,7 +844,8 @@
         if (!known) { try { history.replaceState(null, "", "#posts"); } catch (e) {} }
       } else { state.filter = "all"; state.query = ""; }
       renderAssignments();
-    } else renderHome();
+    } else if (!h || h === "home") renderHome();
+    else { app.innerHTML = '<div class="container"><div class="empty" style="margin-block:96px"><h1 style="font-size:1.4rem">Page not found</h1><a class="link" href="#home">Back to the start page</a></div></div>'; }
     document.querySelectorAll(".nav-links a, .mobile-menu a").forEach(function (a) {
       if (a.getAttribute("href") === "#" + page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });

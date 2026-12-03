@@ -41,7 +41,7 @@ img, video { max-width: 100%; }
 .featured a, .cover { text-decoration: none; }
 html { scroll-behavior: smooth; }
 body {
-  background: var(--bg); color: var(--ink); font-family: var(--font);
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font);
   font-size: 17px; line-height: 1.5; letter-spacing: -0.011em;
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
   transition: background-color .3s, color .3s;
@@ -483,7 +483,7 @@ h1, h2, h3 { text-wrap: balance; }
 .game-a:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.08); }
 .game-a:active:not(:disabled) { transform: scale(.98); }
 .game-a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.game-a.a0 { background: #c8434f; } .game-a.a1 { background: #2f5fb3; } .game-a.a2 { background: #b97f12; } .game-a.a3 { background: #2a7d4f; }
+.game-a.a0 { background: #c8434f; } .game-a.a1 { background: #2f5fb3; } .game-a.a2 { background: #94650a; } .game-a.a3 { background: #2a7d4f; }
 .game-letter { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(0,0,0,.2); font-weight: 800; }
 .game-a:disabled { cursor: default; }
 .game-a.is-dim { opacity: .3; }
@@ -712,3 +712,19 @@ article > .article-head.container, article > .article-cover.container, article >
 ::view-transition-group(site-nav) { animation: none; }
 ::view-transition-old(site-nav) { display: none; }
 ::view-transition-new(site-nav) { animation: none; }
+
+/* Dec 3 review fixes */
+main#app { min-height: 100vh; }
+.mobile-menu:not([hidden]) { animation: menu-in .18s cubic-bezier(.2,.8,.2,1); }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mobile-menu:not([hidden]) { animation: none; } }
+.q-opt.correct::after { content: " ✓"; font-weight: 700; }
+.q-opt.wrong::after { content: " ✗"; font-weight: 700; }
+.q-explain:focus { outline: none; }
+.game-q:focus { outline: none; }
+.game-relax { display: flex; align-items: center; gap: 8px; margin: -10px 0 22px; font-size: 15px; color: var(--band-muted); cursor: pointer; }
+.game-relax input { width: 18px; height: 18px; accent-color: var(--accent); }
+.block-head .link { white-space: nowrap; }
+@media (max-width: 759px) { .icon-btn { width: 44px; height: 44px; } }
+@media (max-width: 400px) { .nav-brand .long { display: none; } }
+@media (min-width: 401px) { .nav-brand .short { display: none; } }

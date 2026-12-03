@@ -60,7 +60,9 @@
           "poster": "media/interview.jpg",
           "title": "Interview: our three excursions",
           "caption": "Video interview, 12 November 2026.",
-          "portrait": true
+          "portrait": true,
+          "duration": "1:23",
+          "captions": "media/interview.en.vtt"
         },
         {
           "type": "notes",
@@ -241,7 +243,7 @@
       ],
       "coverArt": {
         "big": "21 M",
-        "small": "Bitcoin's limit. Memecoins have none.",
+        "small": "Bitcoin's limit. Many memecoins have billions.",
         "tone": "sky"
       }
     },
@@ -466,7 +468,9 @@
           "poster": "media/how-the-economy-works.jpg",
           "title": "How does the economy work?",
           "caption": "Whiteboard explainer video, 10 October 2026.",
-          "portrait": true
+          "portrait": true,
+          "duration": "5:05",
+          "captions": "media/how-the-economy-works.en.vtt"
         },
         {
           "type": "heading",

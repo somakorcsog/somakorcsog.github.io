@@ -21,6 +21,7 @@
     "Money",
     "Business Cycles",
     "International",
+    "Economic Thought",
     "Excursions & Events"
   ],
   "topicDescriptions": {
@@ -28,9 +29,183 @@
     "Money": "Banks, the ECB, inflation and financial markets.",
     "Business Cycles": "Growth, recessions, unemployment and economic policy.",
     "International": "Trade, globalisation and exchange rates.",
-    "Excursions & Events": "Visits, talks and what we learned outside school."
+    "Excursions & Events": "Visits, talks and what we learned outside school.",
+    "Economic Thought": "Famous economists and the theories behind today's economy."
   },
   "posts": [
+    {
+      "id": "aristotle-economist-portrait",
+      "title": "Aristotle: Portrait of an Economist",
+      "date": "2026-12-10",
+      "categories": [
+        "Economic Thought",
+        "Money",
+        "Markets"
+      ],
+      "featured": true,
+      "excerpt": "Presentation on Aristotle: his life, his central economic ideas, three original quotes, the theory of value and what it teaches us about today's challenges.",
+      "coverArt": {
+        "big": "Aristotle",
+        "small": "384–322 BC · the first to ask what an economy is for",
+        "tone": "sky"
+      },
+      "blocks": [
+        {
+          "type": "notes",
+          "label": "Assignment",
+          "content": [
+            "Create a presentation on an economist of your choice: key aspects of his or her life, central economic ideas and 2–3 original quotes. Then give an overview of the related economic theory: other important economists, the historic reason for the theory and what we can learn from it for today's challenges.",
+            "",
+            "I chose **Aristotle**."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Key aspects of his life"
+        },
+        {
+          "type": "notes",
+          "label": "Timeline",
+          "content": [
+            "- **384 BC** Born in Stagira, northern Greece. His father Nicomachus was doctor to the king of Macedonia.",
+            "- **367 BC** At 17 he goes to Athens and studies at Plato's Academy for 20 years.",
+            "- **343 BC** King Philip II hires him to teach his son, later Alexander the Great.",
+            "- **335 BC** He founds his own school in Athens, the Lyceum, and writes the *Ethics* and the *Politics*.",
+            "- **322 BC** He dies in Chalcis. He had left Athens after Alexander's death, when Macedonians were unpopular there."
+          ]
+        },
+        {
+          "type": "text",
+          "content": [
+            "Aristotle wrote about almost everything: logic, biology, physics, ethics and politics. His economic ideas are in two books, the *Nicomachean Ethics* (Book V) and the *Politics* (Book I). For him, economics was part of ethics and politics: the question was always how people can live a good life together in the city state, the polis."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Central economic ideas"
+        },
+        {
+          "type": "text",
+          "content": [
+            "### 1. Two kinds of wealth-getting",
+            "The word *economy* comes from the Greek **oikonomia**: *oikos* means house, *nomos* means rule. Running a household to meet real needs is natural, and it has a limit. **Chrematistics**, making money only to have more money, has no natural end. Aristotle saw it as unnatural, and lending at interest as its worst form.",
+            "### 2. Use value and exchange value",
+            "Every good has two uses: what it is made for, and what you can trade it for.",
+            "### 3. Money as a measure",
+            "Money makes different goods comparable, so people can exchange them fairly. It exists by agreement, not by nature.",
+            "### 4. Private property and fair exchange",
+            "Against his teacher Plato, he defended private property: people look after what is their own better than what belongs to everyone. An exchange should be fair to both sides."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Three original quotes"
+        },
+        {
+          "type": "quote",
+          "content": "Of everything which we possess there are two uses … For example, a shoe is used for wear, and is used for exchange; both are uses of the shoe.",
+          "author": "Aristotle, Politics, Book I, ch. 9 (translated by Benjamin Jowett)"
+        },
+        {
+          "type": "quote",
+          "content": "Money, then, acting as a measure, makes goods commensurate and equates them.",
+          "author": "Aristotle, Nicomachean Ethics, Book V, ch. 5 (translated by W. D. Ross)"
+        },
+        {
+          "type": "quote",
+          "content": "The most hated sort, and with the greatest reason, is usury, which makes a gain out of money itself, and not from the natural object of it.",
+          "author": "Aristotle, Politics, Book I, ch. 10 (translated by Benjamin Jowett)"
+        },
+        {
+          "type": "heading",
+          "text": "The related theory: the theory of value"
+        },
+        {
+          "type": "text",
+          "content": [
+            "Aristotle split value into two parts: what a thing is **useful** for, and what it can be **exchanged** for. Economists have argued for 2,300 years about how the two are connected.",
+            "- **Value from use:** Aristotle and later the Scholastics. A fair price reflects need and fairness between buyer and seller.",
+            "- **Value from labour:** Adam Smith, David Ricardo and Karl Marx. Exchange value comes from the work needed to make a good.",
+            "- **Value from benefit:** Carl Menger (Vienna, 1871). Value depends on how useful the next unit is to a person. This is how economics sees it today."
+          ]
+        },
+        {
+          "type": "notes",
+          "label": "Other important economists",
+          "content": [
+            "- **Xenophon** (c. 362 BC): wrote *Oeconomicus*, the first text on running a household well.",
+            "- **Thomas Aquinas** (c. 1270): used Aristotle for the \"just price\" and the church's ban on interest.",
+            "- **Adam Smith** (1776): \"value in use\" and \"value in exchange\", the water and diamond paradox.",
+            "- **Karl Marx** (1867): called Aristotle the first to analyse the form of value.",
+            "- **Carl Menger** (1871): solved the paradox with marginal utility and founded the Austrian School.",
+            "- **Karl Polanyi** (1944): the economy should be \"embedded\" in society, as it was for Aristotle."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Why the theory came up"
+        },
+        {
+          "type": "text",
+          "content": [
+            "Athens was changing fast. Coins had only spread through Greece in the centuries before, so for the first time wealth could be stored and multiplied without limit. Through the port of Piraeus, Athens traded across the Mediterranean, and merchants and moneylenders grew rich. After losing the Peloponnesian War (431–404 BC), the city was weaker and more unequal.",
+            "For Aristotle, wealth only serves one goal: living well together. He wanted to know when money helps that goal and when it harms it."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "What we can learn today"
+        },
+        {
+          "type": "notes",
+          "label": "Four lessons",
+          "content": [
+            "- **Financial crises:** before 2008, banks earned more from trading money than from financing real businesses. Aristotle warned about money that only makes money.",
+            "- **Climate and resources:** endless growth meets a planet with limits. His question \"how much is enough?\" is a question for sustainability today.",
+            "- **Common goods:** overfishing and air pollution show his point that what belongs to everyone gets the least care.",
+            "- **Fair prices:** energy and housing are vital but became very expensive. His idea of fair exchange is still part of these debates."
+          ]
+        },
+        {
+          "type": "quiz",
+          "title": "Test yourself",
+          "questions": [
+            {
+              "q": "Which Greek word is the origin of \"economy\"?",
+              "options": [
+                "Oikonomia",
+                "Chrematistike",
+                "Nomisma"
+              ],
+              "answer": 0,
+              "explain": "Oikonomia means household management: oikos (house) and nomos (rule)."
+            },
+            {
+              "q": "What did Aristotle see as the worst form of money-making?",
+              "options": [
+                "Farming",
+                "Lending money at interest",
+                "Trading shoes"
+              ],
+              "answer": 1,
+              "explain": "He called usury the most hated sort, because it makes money out of money itself."
+            }
+          ]
+        },
+        {
+          "type": "notes",
+          "label": "Sources",
+          "content": [
+            "- Aristotle, *Politics*, Book I, translated by Benjamin Jowett (1885)",
+            "- Aristotle, *Nicomachean Ethics*, Book V, translated by W. D. Ross (1908)",
+            "- Stanford Encyclopedia of Philosophy: \"Aristotle\" and \"Aristotle's Political Theory\"",
+            "- Encyclopaedia Britannica: \"Aristotle\"",
+            "- Joseph A. Schumpeter, *History of Economic Analysis* (1954)",
+            "- Karl Polanyi, \"Aristotle Discovers the Economy\" (1957)"
+          ]
+        }
+      ]
+    },
     {
       "id": "interview-three-excursions",
       "title": "Interview",
@@ -671,6 +846,11 @@
       "post": "how-the-economy-works"
     },
     {
+      "term": "Chrematistics",
+      "definition": "Aristotle's word for making money only to have more money, with no natural limit.",
+      "post": "aristotle-economist-portrait"
+    },
+    {
       "term": "Circular flow of income",
       "definition": "A model of how money, goods, services and work flow between households and firms.",
       "post": "how-the-economy-works"
@@ -696,13 +876,18 @@
       "post": "gewinn-fair-2026"
     },
     {
-      "term": "FMA",
-      "definition": "Austria's Financial Market Authority. It supervises banks, insurers and financial markets and warns about fraud.",
-      "post": "wu-vienna-fma-breakfast"
+      "term": "Exchange value",
+      "definition": "What a good can be traded for on the market.",
+      "post": "aristotle-economist-portrait"
     },
     {
       "term": "Financial fraud",
       "definition": "Tricking people out of money, for example with fake investments or promises of quick, high profits.",
+      "post": "wu-vienna-fma-breakfast"
+    },
+    {
+      "term": "FMA",
+      "definition": "Austria's Financial Market Authority. It supervises banks, insurers and financial markets and warns about fraud.",
       "post": "wu-vienna-fma-breakfast"
     },
     {
@@ -724,6 +909,11 @@
       "term": "Interest rate",
       "definition": "The price of borrowing money, shown as a percentage per year.",
       "post": "gewinn-fair-2026"
+    },
+    {
+      "term": "Marginal utility",
+      "definition": "The extra benefit a person gets from one more unit of a good.",
+      "post": "aristotle-economist-portrait"
     },
     {
       "term": "Market equilibrium",
@@ -774,6 +964,11 @@
       "term": "Supply and demand",
       "definition": "The basic market model: prices change until what sellers offer matches what buyers want.",
       "post": "how-the-economy-works"
+    },
+    {
+      "term": "Use value",
+      "definition": "What a good is useful for, for example wearing a shoe.",
+      "post": "aristotle-economist-portrait"
     },
     {
       "term": "Whistleblower",
@@ -943,6 +1138,10 @@
       {
         "label": "Less AI-looking",
         "text": "Check the site with my new skills and agents. Make the design look less AI-made and rewrite texts that sound too much like AI."
+      },
+      {
+        "label": "Aristotle presentation",
+        "text": "Make the assignment \"Portrait of an important economist and the related economic theory\" about Aristotle: once as a separate presentation and once as a new assignment on the website, dated 10 December 2026."
       }
     ]
   },
@@ -1275,6 +1474,42 @@
         "answer": 2,
         "explain": "Young people are more and more often targeted, for example by fake online investments.",
         "post": "interview-three-excursions"
+      },
+      {
+        "q": "Which two kinds of value did Aristotle describe using the example of a shoe?",
+        "options": [
+          "Use value and exchange value",
+          "Price and cost",
+          "Profit and loss",
+          "Supply and demand"
+        ],
+        "answer": 0,
+        "explain": "A shoe can be worn (use value) or traded (exchange value).",
+        "post": "aristotle-economist-portrait"
+      },
+      {
+        "q": "Who was Aristotle's famous student?",
+        "options": [
+          "Julius Caesar",
+          "Alexander the Great",
+          "Plato",
+          "Adam Smith"
+        ],
+        "answer": 1,
+        "explain": "From 343 BC Aristotle taught the young Alexander the Great.",
+        "post": "aristotle-economist-portrait"
+      },
+      {
+        "q": "Which Viennese economist explained value with marginal utility?",
+        "options": [
+          "Karl Marx",
+          "Thomas Aquinas",
+          "Carl Menger",
+          "Xenophon"
+        ],
+        "answer": 2,
+        "explain": "Carl Menger founded the Austrian School in 1871.",
+        "post": "aristotle-economist-portrait"
       }
     ]
   }

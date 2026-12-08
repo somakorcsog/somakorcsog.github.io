@@ -210,27 +210,22 @@
     var full = (title + (accent ? " " + accent : "")).replace(/\.\s*$/, "");
     return '<header class="page-head container">' + "<h1>" + esc(full) + "</h1>" + (sub ? "<p>" + esc(sub) + "</p>" : "") + "</header>";
   }
-  function stat(n, label) { return '<div class="stat"><div class="num">' + n + '</div><div class="lbl">' + esc(label) + "</div></div>"; }
 
   /* ---------- home ---------- */
   function renderHome() {
     var d = state.data, site = d.site || {}, all = posts(), c = counts();
-    var latest = all.slice(0, 3);
+    var earlier = all.slice(1, 4);
     var mo = d.makingOf;
     var h = '<div class="hero-wrap"><canvas class="hero-field" id="hero-field" aria-hidden="true"></canvas><section class="home-hero container">' +
       '<div class="home-hero-text"><div class="hero-kicker">' + esc("School year " + (site.schoolYear || "")) + "</div>" +
       "<h1><span class=\"sr-only\">Economics.</span><span class=\"hero-word\" aria-hidden=\"true\">" + "Economics.".split("").map(function (ch) { return '<span class="ch" aria-hidden="true">' + ch + "</span>"; }).join("") + "</span><span class=\"hero-name\">" + esc(site.author ? "with " + site.author + "." : "") + "</span></h1>" +
       '<p class="hero-sub">Assignments, videos, interviews and excursions from my Economics class.</p>' +
       (lastUpdated() ? '<p class="hero-updated">Last updated ' + esc(lastUpdated()) + "</p>" : "") +
-      '<div class="hero-actions"><a class="btn" href="#posts">View all assignments</a>' +
-      (all[0] ? '<a class="link" href="#post-' + esc(all[0].id) + '">Read the latest</a>' : "") + "</div></div>" +
-      '<aside class="glance" aria-label="At a glance"><div class="glance-title"><span>At a glance</span><span class="glance-clock">Vienna <span id="vienna-time">' + viennaTime() + "</span></span></div>" +
-      '<div class="glance-stats">' + stat(all.length, "Assignments") + stat(all.filter(function (p) { return (p.categories || []).indexOf("Excursions & Events") > -1 && p.countAsExcursion !== false; }).length, "Excursions") + stat(all.filter(hasVideo).length, "Videos") + stat((d.glossary || []).length, "Key terms") + "</div>" +
-      '<dl class="facts">' + (schoolLine() ? "<div><dt>School</dt><dd>" + esc(schoolLine()) + "</dd></div>" : "") +
-"</dl></aside></section></div>";
+      '<div class="hero-actions"><a class="btn" href="#posts">View all ' + all.length + " assignments</a></div></div>" +
+      (all[0] ? spotlight(all[0]) : "") + "</section></div>";
 
-    h += '<section class="home-block container"><div class="block-head"><h2>Latest assignments</h2><a class="link" href="#posts">See all ' + all.length + "</a></div>" +
-      '<div class="rows">' + latest.map(row).join("") + "</div>" +
+    h += '<section class="home-block container">' + (earlier.length ? '<div class="block-head"><h2>Earlier assignments</h2></div>' +
+      '<div class="rows">' + earlier.map(row).join("") + "</div>" : "") +
       '<nav class="topic-row" aria-label="Topics"><span class="topic-row-label">Topics:</span>' + topics().map(function (cat) {
         return '<a href="#topic-' + slug(cat) + '">' + esc(cat) + ' <span>' + (c[cat] || 0) + "</span></a>";
       }).join('<span class="topic-sep" aria-hidden="true">·</span>') + "</nav></section>";
@@ -245,17 +240,17 @@
   /* ---------- home: moving extras ---------- */
   var fx = [];
   function stopHomeFx() { fx.forEach(function (f) { f(); }); fx = []; }
-  function viennaTime() {
-    try { return new Date().toLocaleTimeString("en-GB", { timeZone: "Europe/Vienna", hour: "2-digit", minute: "2-digit", second: "2-digit" }); } catch (e) { return ""; }
+  /* The newest assignment, shown large in the hero */
+  function spotlight(p) {
+    return '<a class="spotlight" href="#post-' + esc(p.id) + '">' + cover(p, { chip: "Newest · " + formatDate(p.date, true) }) +
+      '<span class="spotlight-body"><span class="spotlight-title">' + esc(p.title) + "</span>" +
+      (p.excerpt ? '<span class="spotlight-text">' + esc(p.excerpt) + "</span>" : "") +
+      '<span class="spotlight-meta"><span>' + esc((p.categories || []).join(" · ")) + '</span><span class="spotlight-go">Read it →</span></span></span></a>';
   }
   function startHomeFx() {
     stopHomeFx();
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-    // clock
-    var clock = document.getElementById("vienna-time");
-    if (clock) { var ci = setInterval(function () { clock.textContent = viennaTime(); }, 1000); fx.push(function () { clearInterval(ci); }); }
 
     if (reduce) return;
 
@@ -524,11 +519,14 @@
   function renderMakingOf() {
     var m = state.data.makingOf || { prompts: [] };
     document.title = "How it was made · " + ((state.data.site || {}).title || "Economics");
+    // Soma's own summary (makingOf.learned) comes first; the full prompt log is folded away
     app.innerHTML = pageHead(m.prompts.length + " prompts · built with Claude", "How this website", m.intro || "", "was made.") +
-      '<ol class="prompts container">' + m.prompts.map(function (pr, i) {
+      (m.learned ? '<section class="container making-learned"><h2>' + esc(m.learnedLabel || "My part and what I learned") + '</h2><div class="prose">' + markdown(toText(m.learned)) + "</div></section>" : "") +
+      '<details class="container prompt-log"><summary>Show all ' + m.prompts.length + " prompts</summary>" +
+      '<ol class="prompts">' + m.prompts.map(function (pr, i) {
         return '<li class="prompt' + (i === 0 ? " first" : "") + '"><div class="prompt-meta"><span class="prompt-num">' + (i + 1) + "</span>" + esc(pr.label || "Prompt") + "</div>" +
           '<div class="prompt-bubble">' + esc(pr.text) + "</div></li>";
-      }).join("") + "</ol>";
+      }).join("") + "</ol></details>";
     window.scrollTo(0, 0);
   }
 

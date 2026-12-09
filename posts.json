@@ -1146,6 +1146,10 @@
       {
         "label": "Design review",
         "text": "Check how the website can be improved, then make the changes: show the newest assignment large on the home page instead of the numbers and the clock, make the links easier to tap on a phone, and fold the long prompt list on this page."
+      },
+      {
+        "label": "Editorial redesign",
+        "text": "Use the UI UX Pro Max skill to redesign the website and show me a preview of how it would look. (Then: yes, use it.)"
       }
     ]
   },

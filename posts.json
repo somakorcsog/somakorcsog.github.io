@@ -52,7 +52,7 @@
       "blocks": [
         {
           "type": "video",
-          "src": "media/aristotle.mp4",
+          "src": "media/aristotle.mp4?v=2",
           "poster": "media/aristotle.jpg",
           "title": "Aristotle: Portrait of an Economist",
           "caption": "Presentation with my voice, 10 December 2026. Turn the subtitles on or off with the button below the video or in the player.",

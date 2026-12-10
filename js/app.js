@@ -90,7 +90,7 @@
   function cover(post, opts) {
     opts = opts || {};
     var play = hasVideo(post) ? '<span class="play"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg></span>' : "";
-    if (post.cover) return '<div class="cover"><img src="' + esc(post.cover) + '" alt="" loading="lazy">' + play + "</div>";
+    if (post.cover) return '<div class="cover"><img src="' + esc(post.cover) + '" alt="" loading="lazy" decoding="async">' + play + "</div>";
     var a = post.coverArt || { big: post.title.split(/[:\s]/)[0], small: "", tone: "sky" };
     return '<div class="cover cover-art tone-' + esc(a.tone || "sky") + '">' +
       (opts.chip ? '<span class="chip">' + esc(opts.chip) + "</span>" : "") +
@@ -126,21 +126,21 @@
         var id = youtubeId(b.url || b.src);
         if (!id) return "";
         return '<figure class="media"><div class="media-frame"><iframe src="https://www.youtube-nocookie.com/embed/' + id + '" title="' + esc(b.title || "YouTube video") +
-          '" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>' + caption(b) + "</figure>";
+          '" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" decoding="async"></iframe></div>' + caption(b) + "</figure>";
       case "audio": case "podcast":
         return '<figure class="audio-card"><div><div style="font-weight:600;font-size:1.1rem">' + esc(b.title || "Podcast episode") + "</div>" +
           (b.caption ? '<div class="muted" style="font-size:.9rem">' + inline(b.caption) + "</div>" : "") + "</div>" +
           '<audio controls preload="metadata" src="' + esc(b.src) + '"></audio></figure>';
       case "pdf":
         return '<figure class="media"><div class="doc-bar"><div style="font-weight:600;font-size:1.1rem">' + esc(b.title || "Document") + '</div><a class="btn-ghost" href="' + esc(b.src) + '" target="_blank" rel="noopener">Open PDF</a></div>' +
-          '<div class="media-frame tall"><iframe src="' + esc(b.src) + '#view=FitH" title="' + esc(b.title || "PDF") + '" loading="lazy"></iframe></div>' + caption(b) + "</figure>";
+          '<div class="media-frame tall"><iframe src="' + esc(b.src) + '#view=FitH" title="' + esc(b.title || "PDF") + '" loading="lazy" decoding="async"></iframe></div>' + caption(b) + "</figure>";
       case "slides": case "presentation":
         return '<figure class="media"><div class="doc-bar"><div style="font-weight:600;font-size:1.1rem">' + esc(b.title || "Slides") + '</div><a class="btn-ghost" href="' + esc(b.url || b.src) + '" target="_blank" rel="noopener">Open slides</a></div>' +
-          '<div class="media-frame"><iframe src="' + esc(slidesEmbed(b.url || b.src)) + '" title="' + esc(b.title || "Slides") + '" allowfullscreen loading="lazy"></iframe></div>' + caption(b) + "</figure>";
-      case "image": return '<figure class="media"><img class="single" src="' + esc(b.src) + '" alt="' + esc(b.alt || b.caption || "") + '" loading="lazy">' + caption(b) + "</figure>";
+          '<div class="media-frame"><iframe src="' + esc(slidesEmbed(b.url || b.src)) + '" title="' + esc(b.title || "Slides") + '" allowfullscreen loading="lazy" decoding="async"></iframe></div>' + caption(b) + "</figure>";
+      case "image": return '<figure class="media"><img class="single" src="' + esc(b.src) + '" alt="' + esc(b.alt || b.caption || "") + '" loading="lazy" decoding="async">' + caption(b) + "</figure>";
       case "gallery":
         return '<div class="gallery">' + (b.images || []).map(function (im) {
-          return '<figure><img src="' + esc(im.src) + '" alt="' + esc(im.caption || "") + '" loading="lazy" data-zoom>' + (im.caption ? "<figcaption>" + esc(im.caption) + "</figcaption>" : "") + "</figure>";
+          return '<figure><img src="' + esc(im.src) + '" alt="' + esc(im.caption || "") + '" loading="lazy" decoding="async" data-zoom>' + (im.caption ? "<figcaption>" + esc(im.caption) + "</figcaption>" : "") + "</figure>";
         }).join("") + "</div>";
       case "link": return '<p><a class="btn" href="' + esc(b.url) + '" target="_blank" rel="noopener">' + esc(b.text || b.url) + "</a></p>";
       case "quiz":
@@ -630,13 +630,24 @@
 
     var skip = document.querySelector(".skip-link");
     if (skip) skip.addEventListener("click", function (e) { e.preventDefault(); app.focus(); });
-    var bar = document.getElementById("progress"), navEl = document.querySelector(".nav");
-    window.addEventListener("scroll", function () {
-      if (navEl) navEl.classList.toggle("scrolled", window.scrollY > 8);
-      if (!/^#post-/.test(location.hash)) { bar.style.transform = "scaleX(0)"; return; }
-      var max = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
-    }, { passive: true });
+    // Scroll progress bar on every page (one update per frame)
+    var bar = document.getElementById("progress"), navEl = document.querySelector(".nav"), ticking = false;
+    var paint = function () {
+      ticking = false;
+      var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+      if (navEl) navEl.classList.toggle("scrolled", y > 8);
+      bar.style.transform = "scaleX(" + (max > 40 ? Math.min(1, y / max) : 0) + ")";
+    };
+    // Back-to-top button, shown once the reader is well down a page
+    var top = document.createElement("button");
+    top.type = "button"; top.className = "to-top"; top.setAttribute("aria-label", "Back to top");
+    top.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 14V4M4 8.5 9 3.5l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
+    document.body.appendChild(top);
+    var paintTop = paint; paint = function () { paintTop(); top.classList.toggle("show", window.scrollY > 700); };
+    var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(paint); } };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
   }
 
 

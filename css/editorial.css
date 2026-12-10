@@ -69,3 +69,42 @@ h1, h2, h3, .row-title, .footer-title, .game-q, .glance-stats .num { font-family
 .topic-row a { font-family: var(--serif); font-size: 1.2rem; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .feat-title, .tile h3, .newest h3, .promo h3, [class*="-title"] h3, .tile-title { font-family: var(--serif); font-weight: 600; font-size: 1.6rem; }
+
+/* Dec 10: "Academic journal" palette from UI UX Pro Max, matched to the Aristotle deck.
+   Brand navy as ink, antique gold that passes AA on paper, deck colours in dark mode.
+   Body font Source Sans 3 (normal zeros instead of Atkinson's slashed 0). */
+:root {
+  --bg: #F7F3EA; --bg-alt: #EDE5D4; --ink: #14213D; --muted: #4A5568; --line: #DDD3BF;
+  --accent: #2B4C9B; --gold: #8A6110; --tile: #FBF8F1;
+  --font: "Source Sans 3", -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+:root[data-theme="dark"] { --bg: #0A1024; --bg-alt: #0E1633; --ink: #F4EFE4; --muted: #C3CBDB; --line: #24305A; --accent: #9DB4F0; --gold: #E8B95A; --tile: #0E1633; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0A1024; --bg-alt: #0E1633; --ink: #F4EFE4; --muted: #C3CBDB; --line: #24305A; --accent: #9DB4F0; --gold: #E8B95A; --tile: #0E1633; } }
+body { font-size: 18.5px; }
+.nav-links a, .btn, .row-date, .row-kind, .hero-kicker, .glance-title, .footer-head, .tile-topics, .notes .label { letter-spacing: 1.6px; }
+
+/* newest assignment: serif title, gold kicker, calmer cover, gentle lift */
+.spotlight { transition: border-color .2s, transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
+.spotlight:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(20,33,61,.45); border-color: var(--gold); }
+.spotlight .cover { aspect-ratio: 2 / 1; border-bottom: 2px solid var(--gold); }
+.spotlight .cover-art .chip { text-transform: uppercase; letter-spacing: 2px; font-size: 12px; font-weight: 700; color: var(--gold); opacity: 1; }
+.spotlight-title { font-family: var(--serif); font-weight: 600; font-size: 1.85rem; line-height: 1.1; letter-spacing: -0.01em; }
+.spotlight-go { color: var(--gold); text-transform: uppercase; letter-spacing: 1.4px; font-size: 13px; font-weight: 700; }
+
+/* tighter rhythm on the home page */
+@media (min-width: 960px) { .home-hero { padding-block: 88px 56px; } .home-block { padding-block: 48px 72px; } .home-block:last-child { padding-block: 8px 64px; } }
+.row:hover .row-title { color: var(--accent); }
+.row-title { transition: color .2s; }
+.prose a { text-decoration-color: var(--gold); text-underline-offset: 3px; }
+::selection { background: var(--gold); color: var(--bg); }
+@media (prefers-reduced-motion: reduce) { .spotlight, .spotlight:hover { transition: none; transform: none; } }
+/* one corner language: sharp 2px everywhere except round icons */
+.search, .side-nav button, .all-btn, .view-toggle, .view-toggle button, .q-opt, .chip-btn, .clear-chip, .prompt-log summary, .btn-ghost, .post-nav a, .quiz, .glossary, .empty, .audio-card, .media-frame, .media img.single { border-radius: 2px !important; }
+.search { border: 1px solid var(--line); background: var(--tile); }
+.month-label { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; }
+.month-label span { font-family: var(--font); }
+.side-label { text-transform: uppercase; letter-spacing: 2px; color: var(--gold); font-weight: 700; }
+.game-rules > div { border-radius: 2px; border-top: 2px solid var(--gold); background: rgba(255,255,255,.05); }
+.game-rules strong { font-family: var(--serif); font-weight: 600; font-size: 2.6rem; letter-spacing: -0.01em; }
+:root:not([data-theme="dark"]) .game-rules > div { border-top-color: #E8B95A; }
+.game [class*="opt"] { border-radius: 2px !important; }

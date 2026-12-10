@@ -121,7 +121,7 @@
           '<source src="' + esc(b.src) + '" type="' + (/\.webm$/i.test(b.src) ? "video/webm" : "video/mp4") + '">' +
           (b.captions ? '<track kind="captions" srclang="en" label="English" src="' + esc(b.captions) + '" default>' : "") + "</video>" +
           "<template>" + placeholder(b.title || "Video coming soon", "", "The video will be added soon.") + "</template></div>" +
-          (b.captions ? '<button type="button" class="cc-toggle" aria-pressed="true" data-cc>Subtitles on</button>' : "") + caption(b) + "</figure>";
+          (b.captions ? '<button type="button" class="cc-toggle" aria-pressed="true" data-cc>Subtitles: on</button>' : "") + caption(b) + "</figure>";
       case "youtube":
         var id = youtubeId(b.url || b.src);
         if (!id) return "";
@@ -168,7 +168,7 @@
       if (cc) cc.addEventListener("click", function () {
         var tr = video.textTracks && video.textTracks[0]; if (!tr) return;
         var on = tr.mode !== "showing"; tr.mode = on ? "showing" : "hidden";
-        cc.setAttribute("aria-pressed", String(on)); cc.textContent = on ? "Subtitles on" : "Subtitles off";
+        cc.setAttribute("aria-pressed", String(on)); cc.textContent = on ? "Subtitles: on" : "Subtitles: off";
       });
     });
     root.querySelectorAll("[data-quiz]").forEach(function (quiz) {

@@ -513,7 +513,44 @@
       (newer ? '<a class="next" href="#post-' + esc(newer.id) + '"><span>Newer ›</span><h4>' + esc(newer.title) + "</h4></a>" : "<div></div>") + "</nav>";
     wireBlocks(app);
     linkGlossary(app);
+    buildToc(app);
     window.scrollTo(0, 0);
+  }
+
+  /* "On this page": list of section headings for long posts (3+ headings).
+     Inline box on smaller screens, fixed in the right margin on wide screens, current section highlighted. */
+  var tocIO = null;
+  function buildToc(root) {
+    if (tocIO) { tocIO.disconnect(); tocIO = null; }
+    var heads = [].slice.call(root.querySelectorAll(".article-body h2.section-heading"));
+    var art = root.querySelector("article");
+    if (heads.length < 3 || !art) return;
+    var nav = document.createElement("nav");
+    nav.className = "toc container";
+    nav.setAttribute("aria-label", "On this page");
+    nav.innerHTML = '<span class="toc-label">On this page</span><ol>' + heads.map(function (h, i) {
+      return '<li><a href="#' + esc(location.hash.slice(1)) + '" data-i="' + i + '">' + esc(h.textContent) + "</a></li>";
+    }).join("") + "</ol>";
+    art.insertBefore(nav, art.querySelector(".article-body"));
+    var links = nav.querySelectorAll("a");
+    nav.addEventListener("click", function (e) {
+      var a = e.target.closest("a[data-i]"); if (!a) return;
+      e.preventDefault();
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      heads[+a.dataset.i].scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    });
+    if (!("IntersectionObserver" in window)) return;
+    var end = root.querySelector(".post-nav");
+    tocIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.target === end) { nav.classList.toggle("toc-off", en.isIntersecting); return; }
+        if (!en.isIntersecting) return;
+        var i = heads.indexOf(en.target);
+        links.forEach(function (l, j) { l.classList.toggle("on", j === i); if (j === i) l.setAttribute("aria-current", "true"); else l.removeAttribute("aria-current"); });
+      });
+    }, { rootMargin: "-80px 0px -65% 0px" });
+    heads.forEach(function (h) { tocIO.observe(h); });
+    if (end) tocIO.observe(end);
   }
 
   function renderMakingOf() {

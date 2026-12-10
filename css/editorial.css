@@ -108,3 +108,25 @@ body { font-size: 18.5px; }
 .game-rules strong { font-family: var(--serif); font-weight: 600; font-size: 2.6rem; letter-spacing: -0.01em; }
 :root:not([data-theme="dark"]) .game-rules > div { border-top-color: #E8B95A; }
 .game [class*="opt"] { border-radius: 2px !important; }
+
+/* Dec 10: "On this page" for long posts */
+.section-heading { scroll-margin-top: 84px; }
+#app > article { animation-fill-mode: backwards; } /* no lingering transform, so the fixed TOC stays fixed */
+.toc { max-width: calc(780px + 2 * var(--gutter, 24px)); margin: 40px auto 0; }
+.toc-label { display: block; text-transform: uppercase; letter-spacing: 2px; font-size: 12px; font-weight: 700; color: var(--gold); padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; columns: 2 240px; column-gap: 32px; }
+.toc li { counter-increment: toc; break-inside: avoid; border-bottom: 1px solid var(--line); }
+.toc a { display: flex; gap: 12px; padding: 10px 0; min-height: 44px; align-items: baseline; text-decoration: none; color: var(--ink); font-family: var(--serif); font-size: 1.15rem; line-height: 1.25; transition: color .2s; }
+.toc a::before { content: counter(toc, decimal-leading-zero); font-family: var(--font); font-size: 12px; font-weight: 700; color: var(--gold); letter-spacing: 1px; min-width: 20px; }
+.toc a:hover, .toc a.on { color: var(--accent); }
+@media (min-width: 1240px) {
+  .toc { position: fixed; top: 120px; left: calc(50% + 430px); width: 190px; margin: 0; padding: 0; z-index: 5; transition: opacity .3s; }
+  .toc ol { columns: auto; }
+  .toc li { border-bottom: 0; }
+  .toc a { font-size: 15px; font-family: var(--font); padding: 6px 0 6px 12px; min-height: 0; border-left: 2px solid var(--line); color: var(--muted); }
+  .toc a::before { display: none; }
+  .toc a.on { border-left-color: var(--gold); color: var(--ink); font-weight: 600; }
+  .toc-label { border-bottom: 0; padding-left: 14px; }
+  .toc.toc-off { opacity: 0; pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) { .toc { transition: none; } }

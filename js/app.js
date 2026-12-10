@@ -120,7 +120,8 @@
           '<video controls playsinline preload="metadata"' + (b.poster ? ' poster="' + esc(b.poster) + '"' : "") + ">" +
           '<source src="' + esc(b.src) + '" type="' + (/\.webm$/i.test(b.src) ? "video/webm" : "video/mp4") + '">' +
           (b.captions ? '<track kind="captions" srclang="en" label="English" src="' + esc(b.captions) + '" default>' : "") + "</video>" +
-          "<template>" + placeholder(b.title || "Video coming soon", "", "The video will be added soon.") + "</template></div>" + caption(b) + "</figure>";
+          "<template>" + placeholder(b.title || "Video coming soon", "", "The video will be added soon.") + "</template></div>" +
+          (b.captions ? '<button type="button" class="cc-toggle" aria-pressed="true" data-cc>Subtitles on</button>' : "") + caption(b) + "</figure>";
       case "youtube":
         var id = youtubeId(b.url || b.src);
         if (!id) return "";
@@ -162,6 +163,13 @@
       var source = video.querySelector("source");
       if (source) source.addEventListener("error", swap);
       video.addEventListener("error", swap);
+      // Subtitles on/off button (also available in the player's own CC menu)
+      var cc = frame.parentNode.querySelector("[data-cc]");
+      if (cc) cc.addEventListener("click", function () {
+        var tr = video.textTracks && video.textTracks[0]; if (!tr) return;
+        var on = tr.mode !== "showing"; tr.mode = on ? "showing" : "hidden";
+        cc.setAttribute("aria-pressed", String(on)); cc.textContent = on ? "Subtitles on" : "Subtitles off";
+      });
     });
     root.querySelectorAll("[data-quiz]").forEach(function (quiz) {
       var qs = quiz.querySelectorAll(".q"), done = 0, right = 0, score = quiz.querySelector("[data-score]");
@@ -501,7 +509,7 @@
     document.title = post.title + " · " + (state.data.site.title || "Economics");
     quizCount = 0;
     var all = posts(), i = all.indexOf(post), newer = all[i - 1], older = all[i + 1];
-    var showCover = post.coverArt || (post.cover && !hasVideo(post));
+    var showCover = !hasVideo(post) && (post.coverArt || post.cover);
     app.innerHTML = '<article><header class="article-head container"><a class="back" href="#posts">All assignments</a>' +
       '<div class="tile-topics">' + esc((post.categories || []).join(" · ")) + "</div><h1>" + esc(post.title) + "</h1>" +
       (post.excerpt ? '<p class="lead">' + esc(post.excerpt) + "</p>" : "") +

@@ -43,7 +43,7 @@
         "Markets"
       ],
       "featured": true,
-      "excerpt": "Presentation on Aristotle: his life, his central economic ideas, three original quotes, the theory of value and what it teaches us about today's challenges.",
+      "excerpt": "A video presentation on Aristotle: his life, his central economic ideas, four original quotes, the theory of value and what it teaches us about today's challenges.",
       "coverArt": {
         "big": "Aristotle",
         "small": "384–322 BC · the first to ask what an economy is for",
@@ -51,120 +51,13 @@
       },
       "blocks": [
         {
-          "type": "notes",
-          "label": "Assignment",
-          "content": [
-            "Create a presentation on an economist of your choice: key aspects of his or her life, central economic ideas and 2–3 original quotes. Then give an overview of the related economic theory: other important economists, the historic reason for the theory and what we can learn from it for today's challenges.",
-            "",
-            "I chose **Aristotle**."
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "Key aspects of his life"
-        },
-        {
-          "type": "notes",
-          "label": "Timeline",
-          "content": [
-            "- **384 BC** Born in Stagira, northern Greece. His father Nicomachus was doctor to the king of Macedonia.",
-            "- **367 BC** At 17 he goes to Athens and studies at Plato's Academy for 20 years.",
-            "- **343 BC** King Philip II hires him to teach his son, later Alexander the Great.",
-            "- **335 BC** He founds his own school in Athens, the Lyceum, and writes the *Ethics* and the *Politics*.",
-            "- **322 BC** He dies in Chalcis. He had left Athens after Alexander's death, when Macedonians were unpopular there."
-          ]
-        },
-        {
-          "type": "text",
-          "content": [
-            "Aristotle wrote about almost everything: logic, biology, physics, ethics and politics. His economic ideas are in two books, the *Nicomachean Ethics* (Book V) and the *Politics* (Book I). For him, economics was part of ethics and politics: the question was always how people can live a good life together in the city state, the polis."
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "Central economic ideas"
-        },
-        {
-          "type": "text",
-          "content": [
-            "### 1. Two kinds of wealth-getting",
-            "The word *economy* comes from the Greek **oikonomia**: *oikos* means house, *nomos* means rule. Running a household to meet real needs is natural, and it has a limit. **Chrematistics**, making money only to have more money, has no natural end. Aristotle saw it as unnatural, and lending at interest as its worst form.",
-            "### 2. Use value and exchange value",
-            "Every good has two uses: what it is made for, and what you can trade it for.",
-            "### 3. Money as a measure",
-            "Money makes different goods comparable, so people can exchange them fairly. It exists by agreement, not by nature.",
-            "### 4. Private property and fair exchange",
-            "Against his teacher Plato, he defended private property: people look after what is their own better than what belongs to everyone. An exchange should be fair to both sides."
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "Three original quotes"
-        },
-        {
-          "type": "quote",
-          "content": "Of everything which we possess there are two uses … For example, a shoe is used for wear, and is used for exchange; both are uses of the shoe.",
-          "author": "Aristotle, Politics, Book I, ch. 9 (translated by Benjamin Jowett)"
-        },
-        {
-          "type": "quote",
-          "content": "Money, then, acting as a measure, makes goods commensurate and equates them.",
-          "author": "Aristotle, Nicomachean Ethics, Book V, ch. 5 (translated by W. D. Ross)"
-        },
-        {
-          "type": "quote",
-          "content": "The most hated sort, and with the greatest reason, is usury, which makes a gain out of money itself, and not from the natural object of it.",
-          "author": "Aristotle, Politics, Book I, ch. 10 (translated by Benjamin Jowett)"
-        },
-        {
-          "type": "heading",
-          "text": "The related theory: the theory of value"
-        },
-        {
-          "type": "text",
-          "content": [
-            "Aristotle split value into two parts: what a thing is **useful** for, and what it can be **exchanged** for. Economists have argued for 2,300 years about how the two are connected.",
-            "- **Value from use:** Aristotle and later the Scholastics. A fair price reflects need and fairness between buyer and seller.",
-            "- **Value from labour:** Adam Smith, David Ricardo and Karl Marx. Exchange value comes from the work needed to make a good.",
-            "- **Value from benefit:** Carl Menger (Vienna, 1871). Value depends on how useful the next unit is to a person. This is how economics sees it today."
-          ]
-        },
-        {
-          "type": "notes",
-          "label": "Other important economists",
-          "content": [
-            "- **Xenophon** (c. 362 BC): wrote *Oeconomicus*, the first text on running a household well.",
-            "- **Thomas Aquinas** (c. 1270): used Aristotle for the \"just price\" and the church's ban on interest.",
-            "- **Adam Smith** (1776): \"value in use\" and \"value in exchange\", the water and diamond paradox.",
-            "- **Karl Marx** (1867): called Aristotle the first to analyse the form of value.",
-            "- **Carl Menger** (1871): solved the paradox with marginal utility and founded the Austrian School.",
-            "- **Karl Polanyi** (1944): the economy should be \"embedded\" in society, as it was for Aristotle."
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "Why the theory came up"
-        },
-        {
-          "type": "text",
-          "content": [
-            "Athens was changing fast. Coins had only spread through Greece in the centuries before, so for the first time wealth could be stored and multiplied without limit. Through the port of Piraeus, Athens traded across the Mediterranean, and merchants and moneylenders grew rich. After losing the Peloponnesian War (431–404 BC), the city was weaker and more unequal.",
-            "For Aristotle, wealth only serves one goal: living well together. He wanted to know when money helps that goal and when it harms it."
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "What we can learn today"
-        },
-        {
-          "type": "notes",
-          "label": "Four lessons",
-          "content": [
-            "- **Financial crises:** before 2008, banks earned more from trading money than from financing real businesses. Aristotle warned about money that only makes money.",
-            "- **Climate and resources:** endless growth meets a planet with limits. His question \"how much is enough?\" is a question for sustainability today.",
-            "- **Common goods:** overfishing and air pollution show his point that what belongs to everyone gets the least care.",
-            "- **Fair prices:** energy and housing are vital but became very expensive. His idea of fair exchange is still part of these debates."
-          ]
+          "type": "video",
+          "src": "media/aristotle.mp4",
+          "poster": "media/aristotle.jpg",
+          "title": "Aristotle: Portrait of an Economist",
+          "caption": "Presentation with my voice, 10 December 2026. Turn the subtitles on or off with the button below the video or in the player.",
+          "duration": "5:48",
+          "captions": "media/aristotle.en.vtt"
         },
         {
           "type": "quiz",
@@ -196,7 +89,7 @@
           "type": "notes",
           "label": "Sources",
           "content": [
-            "- Aristotle, *Politics*, Book I, translated by Benjamin Jowett (1885)",
+            "- Aristotle, *Politics*, Books I and II, translated by Benjamin Jowett (1885)",
             "- Aristotle, *Nicomachean Ethics*, Book V, translated by W. D. Ross (1908)",
             "- Stanford Encyclopedia of Philosophy: \"Aristotle\" and \"Aristotle's Political Theory\"",
             "- Encyclopaedia Britannica: \"Aristotle\"",
@@ -1150,6 +1043,14 @@
       {
         "label": "Editorial redesign",
         "text": "Use the UI UX Pro Max skill to redesign the website and show me a preview of how it would look. (Then: yes, use it.)"
+      },
+      {
+        "label": "Colours and overview",
+        "text": "Go over the website again with UI UX Pro Max. If a new template has better colour tones, use them. Otherwise just make it clearer."
+      },
+      {
+        "label": "Presentation video",
+        "text": "Here is my voice recording. Put it together with the presentation, make the audio as good as possible, add subtitles that can be turned on and off, and put the video on the Aristotle assignment instead of the long text."
       }
     ]
   },

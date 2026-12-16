@@ -1,3 +1,7 @@
+@font-face { font-family: "Crimson Pro"; src: url("../media/crimson.woff2") format("woff2"); font-display: swap; font-style: normal; font-weight: 400 600; }
+@font-face { font-family: "Crimson Pro"; src: url("../media/crimson-italic.woff2") format("woff2"); font-display: swap; font-style: italic; font-weight: 400; }
+@font-face { font-family: "Source Sans 3"; src: url("../media/source.woff2") format("woff2"); font-display: swap; font-style: normal; font-weight: 400 700; }
+@font-face { font-family: "Source Sans 3"; src: url("../media/source-italic.woff2") format("woff2"); font-display: swap; font-style: italic; font-weight: 400; }
 /* UI UX Pro Max preview: "Editorial / Academic Research" design system */
 :root {
   --bg: #F7F4EC; --bg-alt: #EFE9DC; --ink: #0F172A; --muted: #475569; --line: #D8D0BE;
@@ -75,7 +79,7 @@ h1, h2, h3, .row-title, .footer-title, .game-q, .glance-stats .num { font-family
    Body font Source Sans 3 (normal zeros instead of Atkinson's slashed 0). */
 :root {
   --bg: #F7F3EA; --bg-alt: #EDE5D4; --ink: #14213D; --muted: #4A5568; --line: #DDD3BF;
-  --accent: #2B4C9B; --gold: #8A6110; --tile: #FBF8F1;
+  --accent: #2B4C9B; --gold: #79550e; --tile: #FBF8F1;
   --font: "Source Sans 3", -apple-system, "Segoe UI", system-ui, sans-serif;
 }
 :root[data-theme="dark"] { --bg: #0A1024; --bg-alt: #0E1633; --ink: #F4EFE4; --muted: #C3CBDB; --line: #24305A; --accent: #9DB4F0; --gold: #E8B95A; --tile: #0E1633; }
@@ -152,3 +156,75 @@ body { font-size: 18.5px; }
 #app > *:nth-child(2) { animation-delay: .05s; } #app > *:nth-child(3) { animation-delay: .1s; } #app > *:nth-child(4) { animation-delay: .15s; }
 @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
 @media print { .to-top, .progress { display: none; } }
+
+/* Assignment archive and illustrated covers */
+
+#mobile-topic { display: none; }
+#mobile-topic, #quiz-topic { font: inherit; font-size: 16px; padding: 8px 12px; min-height: 44px; color: var(--ink); background: var(--tile); border: 1px solid var(--line); border-radius: 2px; }
+.issue { position: absolute; top: 8%; left: 6%; z-index: 1; background: #14213d; color: #fff3d4; font: 700 12px var(--font); padding: 5px 9px; text-transform: uppercase; letter-spacing: 1px; }
+.cover.portrait { background: #14213d; color: #faf4e5; padding: 6%; align-items: flex-start; }
+.cover.portrait img { left: auto; right: 0; width: 48%; object-position: 50% 30%; mask-image: linear-gradient(90deg, transparent, black 24%); }
+.portrait strong { font: 600 clamp(1.7rem, 3.2vw, 3.4rem)/1.1 var(--serif); }
+.portrait span:last-child { color: #e8c67f; font-size: 15px; }
+.row-main:has(.thumb) { display: grid; grid-template-columns: 90px minmax(0,1fr); column-gap: 18px; }
+.thumb { grid-row: 1 / 3; width: 100%; height: 74px; object-fit: cover; object-position: center 32%; border-radius: 2px; }
+.row { align-items: center; }
+.view-toggle button { min-height: 38px; }
+.timeline { list-style: none; margin: 0 0 0 8px; padding: 0 0 0 26px; border-left: 1px solid var(--gold); }
+.timeline li { position: relative; display: grid; padding: 0 0 32px; gap: 5px; }
+.timeline li::before { content: ""; position: absolute; left: -32px; top: 5px; width: 11px; height: 11px; background: var(--gold); border-radius: 50%; }
+.timeline time { color: var(--gold); font-size: 14px; font-weight: bold; }
+.timeline a { font: 600 1.65rem/1.1 var(--serif); text-decoration: none; }
+.timeline a:hover { text-decoration: underline; }
+.timeline small { color: var(--muted); }
+
+/* Study and challenge modes */
+#quiz-topic { margin-left: 12px; max-width: 100%; }
+.game-relax { margin: 10px 0; min-height: 44px; color: var(--band-ink); font-size: 16px; }
+.game-start { margin-top: 20px; }
+.game-hint { margin-bottom: 0; font-size: 16px; }
+.game .game-a { background: #29477a; border-radius: 3px; }
+.game .game-a.is-right { background: #165c45; }
+.game .game-a.is-wrong { background: #85373b; opacity: 1; }
+.game .game-a.is-dim { opacity: .76; }
+.game .link { color: #ffe1a2; }
+.game #game-after { scroll-margin-block: 84px 30px; }
+.game :focus-visible { outline-color: #ffda83; }
+.market { padding: clamp(14px, 3vw, 32px); background: var(--tile); border: 1px solid var(--line); display: grid; gap: 14px; font-size: 1rem; }
+.market svg { width: 100%; max-width: 490px; justify-self: center; fill: currentColor; font: 13px var(--font); }
+.market output { text-align: center; font: 600 1.5rem var(--serif); }
+.market label { display: grid; grid-template-columns: 100px 1fr; align-items: center; color: var(--accent); font-weight: 700; }
+.market label + label { color: var(--gold); }
+.market input { width: 100%; min-width: 0; height: 44px; color: inherit; accent-color: currentColor; }
+.market button { justify-self: start; background: var(--tile); border: 0; color: var(--accent); cursor: pointer; min-height: 44px; font-family: var(--font); }
+@media (max-width: 899px) {
+  #mobile-topic { display: block; width: 100%; }
+  .sidebar .side-nav { display: none; }
+  .sidebar { gap: 8px; }
+  .layout { gap: 15px; }
+  .page-head { padding-block: 24px 18px; margin-bottom: 20px; }
+  .page-head h1 { font-size: clamp(2rem, 9vw, 3rem); }
+  .page-head p { font-size: 1.15rem; line-height: 1.25; }
+  .result-line { gap: 8px; overflow-wrap: anywhere; }
+  .view-toggle { margin-left: 0; }
+  .view-toggle button { min-height: 42px; }
+  .game-rules { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  .game-rules > div { padding: 10px; }
+  .game-rules strong { font-size: 1.8rem; line-height: 1.12; }
+  .game-rules span { line-height: 1.2; }
+  .game { padding: 18px; }
+  .game-start { width: 100%; }
+  .game-top { flex-wrap: wrap; }
+  #quiz-topic { display: block; margin: 5px 0; width: 100%; }
+}
+@media (max-width: 700px) {
+  .row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 16px 0; }
+  .row-main { grid-area: 2 / 1 / 3 / -1; }
+  .row-main:has(.thumb) { grid-template-columns: 68px minmax(0,1fr); column-gap: 12px; }
+  .row-date, .row-kind { display: block; font-size: 11px; letter-spacing: 1px; }
+  .row-title { font-size: 1.35rem; }
+  .row-arrow { display: none; }
+  .month-label { margin-bottom: 6px; font-size: 1.25rem; }
+  .game-hint { font-size: 14px; }
+}
+.market { scroll-margin-top: 85px; }

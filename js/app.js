@@ -4,7 +4,7 @@
   "use strict";
 
   var state = { data: null, filter: "all", query: "", glossaryQuery: "", glossaryLetter: "", view: "list" };
-  try { if (localStorage.getItem("view") === "cards") state.view = "cards"; } catch (e) {}
+  try { if (["cards", "timeline"].includes(localStorage.getItem("view"))) state.view = localStorage.getItem("view"); } catch (e) {}
   var app = document.getElementById("app");
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
@@ -90,6 +90,15 @@
   function cover(post, opts) {
     opts = opts || {};
     var play = hasVideo(post) ? '<span class="play"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg></span>' : "";
+    if (opts.preview && post.preview) {
+      var badge = opts.chip ? '<span class="issue">' + esc(opts.chip) + '</span>' : "";
+      var priority = opts.chip ? 'fetchpriority="high"' : 'loading="lazy"';
+      if (post.preview === "media/bust.jpg") {
+        return '<div class="cover portrait">' + badge + '<img alt="" src="media/bust.jpg" ' + priority + '>' +
+          '<strong>Aristotle</strong><span>384–322 BC</span></div>';
+      }
+      return '<div class="cover">' + badge + '<img src="' + esc(post.preview) + '" alt="" ' + priority + '>' + play + '</div>';
+    }
     if (post.cover) return '<div class="cover"><img src="' + esc(post.cover) + '" alt="" loading="lazy" decoding="async">' + play + "</div>";
     var a = post.coverArt || { big: post.title.split(/[:\s]/)[0], small: "", tone: "sky" };
     return '<div class="cover cover-art tone-' + esc(a.tone || "sky") + '">' +
@@ -111,6 +120,7 @@
       case "heading": return '<h2 class="section-heading" id="' + slug(b.text) + '">' + esc(b.text) + "</h2>";
       case "text": return '<div class="prose">' + markdown(b.content) + "</div>";
       case "notes": return '<div class="notes">' + (b.label ? '<span class="label">' + esc(b.label) + "</span>" : "") + '<div class="prose">' + markdown(b.content) + "</div></div>";
+      case "market": return marketChart();
       case "reflection": return b.content ? '<aside class="reflection"><span class="label">' + esc(b.label || "What I learned") + '</span><div class="prose">' + markdown(b.content) + "</div></aside>" : "";
       case "quote": return '<div class="prose"><blockquote>' + inline(toText(b.content)) + (b.author ? "<br>— " + esc(b.author) : "") + "</blockquote></div>";
       case "video":
@@ -240,6 +250,7 @@
 
     h += '<section class="home-block container"><p class="also">Also on this site: ' +
       (d.challenge ? '<a href="#quiz">the quiz</a> · ' : "") + '<a href="#glossary">' + (d.glossary || []).length + " key terms</a>" +
+      ' · <a href="#market">supply and demand simulator</a>' +
       (mo && mo.prompts ? ' · <a href="#making-of">how I built it</a>' : "") + "</p></section>";
     app.innerHTML = h;
     startHomeFx();
@@ -250,7 +261,7 @@
   function stopHomeFx() { fx.forEach(function (f) { f(); }); fx = []; }
   /* The newest assignment, shown large in the hero */
   function spotlight(p) {
-    return '<a class="spotlight" href="#post-' + esc(p.id) + '">' + cover(p, { chip: "Newest · " + formatDate(p.date, true) }) +
+    return '<a class="spotlight" href="#post-' + esc(p.id) + '">' + cover(p, { preview: true, chip: "Newest · " + formatDate(p.date, true) }) +
       '<span class="spotlight-body"><span class="spotlight-title">' + esc(p.title) + "</span>" +
       (p.excerpt ? '<span class="spotlight-text">' + esc(p.excerpt) + "</span>" : "") +
       '<span class="spotlight-meta"><span>' + esc((p.categories || []).join(" · ")) + '</span><span class="spotlight-go">Read it →</span></span></span></a>';
@@ -311,9 +322,11 @@
   function renderAssignments() {
     var d = state.data, c = counts(), all = posts();
     document.title = "Assignments · " + (d.site.title || "Economics");
-    app.innerHTML = pageHead("School year " + (d.site.schoolYear || ""), "All", "Every assignment of the school year, newest first.", "assignments.") +
+    app.innerHTML = pageHead("School year " + (d.site.schoolYear || ""), "All", "Explore the school year by topic or timeline.", "assignments.") +
       '<div class="layout container"><aside class="sidebar">' +
       '<label class="search-wrap"><span class="sr-only">Search assignments</span>' + SEARCH_ICON + '<input id="search" class="search" type="search" placeholder="Search assignments" value="' + esc(state.query) + '"></label>' +
+      '<select aria-label="Filter by topic" id="mobile-topic"><option value="all">All topics (' + all.length + ')</option>' +
+      topics().map(function (cat) { return '<option value="' + slug(cat) + '">' + esc(cat) + ' (' + c[cat] + ')</option>'; }).join("") + '</select>' +
       '<nav class="side-nav" aria-label="Filter by topic">' +
       '<button type="button" class="all-btn" data-filter="all" aria-pressed="' + (state.filter === "all") + '"><span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="5" height="5" rx="1.2" fill="currentColor"/><rect x="8" y="1" width="5" height="5" rx="1.2" fill="currentColor"/><rect x="1" y="8" width="5" height="5" rx="1.2" fill="currentColor"/><rect x="8" y="8" width="5" height="5" rx="1.2" fill="currentColor"/></svg>All assignments</span><span class="n">' + all.length + "</span></button>" +
       '<div class="side-label">Topics</div>' +
@@ -321,16 +334,20 @@
         return '<button type="button" data-filter="' + slug(cat) + '" aria-pressed="' + (state.filter === slug(cat)) + '"><span>' + esc(cat) + '</span><span class="n">' + (c[cat] || 0) + "</span></button>";
       }).join("") + "</nav></aside>" +
       '<div class="main-col"><div class="result-line" id="result-line"></div><div id="post-list"></div></div></div>';
+    var mobile = document.getElementById("mobile-topic");
+    mobile.value = state.filter;
+    mobile.onchange = function () { app.querySelector('[data-filter="' + mobile.value + '"]').click(); };
     renderList();
     document.getElementById("result-line").addEventListener("click", function (e) {
       var vb = e.target.closest && e.target.closest("[data-view]");
-      if (vb) { state.view = vb.getAttribute("data-view"); try { localStorage.setItem("view", state.view); } catch (err) {} renderList(); return; }
+      if (vb) { state.view = vb.getAttribute("data-view"); try { localStorage.setItem("view", state.view); } catch (err) {} renderList(); app.querySelector('[data-view="' + state.view + '"]').focus({ preventScroll: true }); return; }
       var clr = e.target.closest && e.target.closest("[data-clear]");
       if (clr) { var a = app.querySelector('[data-filter="all"]'); if (a) a.click(); }
     });
     app.querySelectorAll("[data-filter]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.filter = btn.getAttribute("data-filter");
+        mobile.value = state.filter;
         try { history.replaceState(null, "", state.filter === "all" ? "#posts" : "#topic-" + state.filter); } catch (e) {}
         app.querySelectorAll("[data-filter]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
         renderList();
@@ -366,9 +383,16 @@
     var rl = document.getElementById("result-line");
     if (rl) rl.innerHTML = "<span>" + esc(catName) + " · " + res.length + (res.length === 1 ? " assignment" : " assignments") + (q ? " matching “" + esc(state.query) + "”" : "") + "</span>" +
       (state.filter !== "all" ? '<button type="button" class="clear-chip" data-clear>Show all assignments <span aria-hidden="true">×</span></button>' : "") +
-      '<span class="view-toggle" role="group" aria-label="View"><button type="button" data-view="list" aria-pressed="' + (state.view !== "cards") + '">List</button><button type="button" data-view="cards" aria-pressed="' + (state.view === "cards") + '">Cards</button></span>';
+      '<span class="view-toggle" role="group" aria-label="View"><button type="button" data-view="list" aria-pressed="' + (state.view === "list" || !state.view) + '">List</button><button type="button" data-view="timeline" aria-pressed="' + (state.view === "timeline") + '">Timeline</button><button type="button" data-view="cards" aria-pressed="' + (state.view === "cards") + '">Cards</button></span>';
     if (!res.length) {
       list.innerHTML = '<div class="empty"><strong>' + (q ? "No matches" : "No assignments here yet") + "</strong>" + (q ? "Nothing matches “" + esc(state.query) + "”." : "Posts for this topic will appear here.") + "</div>";
+      return;
+    }
+    if (state.view === "timeline") {
+      list.innerHTML = '<ol class="timeline" aria-label="School year, oldest first">' + res.reverse().map(function (p) {
+        return '<li><time datetime="' + esc(p.date) + '">' + formatDate(p.date) + '</time><a href="#post-' + esc(p.id) + '">' +
+          esc(p.title) + '</a><small>' + esc(p.categories.join(" · ")) + '</small></li>';
+      }).join("") + '</ol>';
       return;
     }
     var groups = [], seen = {};
@@ -386,11 +410,11 @@
 
   function row(p) {
     return '<a class="row" href="#post-' + esc(p.id) + '"><span class="row-date">' + formatDate(p.date, true) + '</span>' +
-      '<span class="row-main"><span class="row-title">' + esc(p.title) + '</span><span class="row-sub">' + esc((p.categories || []).join(" · ")) + (p.excerpt ? " · " + esc(p.excerpt) : "") + "</span></span>" +
+      '<span class="row-main">' + (p.preview ? '<img class="thumb" src="' + esc(p.preview) + '" alt="" loading="lazy">' : "") + '<span class="row-title">' + esc(p.title) + '</span><span class="row-sub">' + esc((p.categories || []).join(" · ")) + (p.excerpt ? " · " + esc(p.excerpt) : "") + "</span></span>" +
       '<span class="row-kind">' + formatLabel(p) + '</span><span class="row-arrow" aria-hidden="true">→</span></a>';
   }
   function tile(p) {
-    return '<a class="tile" href="#post-' + esc(p.id) + '">' + cover(p) +
+    return '<a class="tile" href="#post-' + esc(p.id) + '">' + cover(p, { preview: true }) +
       '<div class="tile-body"><div class="tile-topics">' + esc((p.categories || []).join(" · ")) + "</div><h3>" + esc(p.title) + "</h3><p>" + esc(p.excerpt || "") + "</p>" +
       '<div class="tile-meta"><span>' + formatDate(p.date) + "</span><span>" + formatLabel(p) + "</span></div></div></a>";
   }
@@ -520,6 +544,7 @@
       (older ? '<a href="#post-' + esc(older.id) + '"><span>‹ Older</span><h4>' + esc(older.title) + "</h4></a>" : "<div></div>") +
       (newer ? '<a class="next" href="#post-' + esc(newer.id) + '"><span>Newer ›</span><h4>' + esc(newer.title) + "</h4></a>" : "<div></div>") + "</nav>";
     wireBlocks(app);
+    if (app.querySelector("#market")) wireMarket();
     linkGlossary(app);
     buildToc(app);
     window.scrollTo(0, 0);
@@ -666,27 +691,99 @@
     if (top < 70 || top > window.innerHeight * 0.4) window.scrollTo({ top: window.scrollY + top - 84, behavior: "smooth" });
   }
 
-  function renderChallenge() {
-    var c = state.data.challenge || { questions: [] };
-    document.title = "Quiz · " + (state.data.site.title || "Economics");
-    var best = bestScore();
-    app.innerHTML = pageHead("Quiz", "Economics", c.intro || "", "Challenge.") +
-      '<div class="container"><div class="game" id="game"><div class="game-intro">' +
-      '<div class="game-rules"><div><strong>' + (c.rounds || 10) + '</strong><span>questions</span></div><div><strong>' + (c.seconds || 20) + ' s</strong><span>per question</span></div><div><strong>1,000</strong><span>points max each</span></div><div><strong>' + (best ? best.toLocaleString("en") : "–") + '</strong><span>your best</span></div></div>' +
-      '<p class="game-hint">Faster answers score more points, and a streak of correct answers earns a bonus. You can also answer with the keys 1 to 4.</p>' +
-      '<label class="game-relax"><input type="checkbox" id="game-relax"' + (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? " checked" : "") + '> Relaxed mode: no timer</label>' +
-      '<button type="button" class="btn game-start" id="game-start">Start the challenge</button></div></div></div>';
-    document.getElementById("game-start").addEventListener("click", startGame);
+  function marketChart() {
+    return `<section class="market" id="market">
+      <h2>Supply and demand</h2>
+      <p>Imagine a school café that sells sandwiches. What happens if more students want lunch or the kitchen can make more sandwiches?</p>
+      <svg viewBox="0 0 340 226" role="img" aria-label="Supply slopes up and demand slopes down. The dot marks the market equilibrium.">
+        <path d="M40 22V190H320" fill="none" stroke="currentColor"/>
+        <text x="6" y="13">Price (€)</text><text x="214" y="217">Sandwiches</text>
+        <text x="20" y="31">10</text><text x="24" y="195">0</text><text x="299" y="205">100</text>
+        <path id="guides" stroke="currentColor" stroke-dasharray="3 4" fill="none"/>
+        <path id="demand" stroke="var(--accent)" stroke-width="3"/>
+        <path id="supply" stroke="var(--gold)" stroke-width="3"/>
+        <circle id="cross" r="6" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>
+      </svg>
+      <output aria-live="polite"></output>
+      <label>Demand ↘ <input type="range" min="-20" max="20" step="2" value="0" id="buyers"></label>
+      <label>Supply ↗ <input type="range" min="-20" max="20" step="2" value="0" id="sellers"></label>
+      <p id="effect"></p>
+      <button class="btn-ghost" type="button">Reset market</button>
+    </section>`;
   }
 
-  function startGame() {
+  function wireMarket() {
+    var root = app.querySelector("#market");
+    var buyers = root.querySelector("#buyers"), sellers = root.querySelector("#sellers");
+    function draw() {
+      // At price p the quantities are 100 + d - 10p and s + 10p.
+      var d = +buyers.value, s = +sellers.value;
+      var price = (100 + d - s) / 20, quantity = s + 10 * price;
+      function x(q) { return 40 + q * 2.8; }
+      function y(p) { return 190 - p * 16; }
+      function line(name, a, b, slope) {
+        var left = Math.max(0, Math.min(a, b)), right = Math.min(100, Math.max(a, b));
+        root.querySelector(name).setAttribute("d", "M" + x(left) + " " + y((left-a)/slope) + "L" + x(right) + " " + y((right-a)/slope));
+      }
+      line("#demand", 100+d, d, -10);
+      line("#supply", s, s+100, 10);
+      root.querySelector("#guides").setAttribute("d", "M40 " + y(price) + "H" + x(quantity) + "V190");
+      root.querySelector("#cross").setAttribute("cx", x(quantity));
+      root.querySelector("#cross").setAttribute("cy", y(price));
+      root.querySelector("output").textContent = quantity + " sandwiches at €" + price.toFixed(2) + " each";
+      root.querySelector("#effect").textContent = (price === 5 ? "The price stays at €5." : price > 5 ? "The price rises above €5." : "The price falls below €5.") +
+        " At this price, students want exactly as many sandwiches as the café offers.";
+    }
+    buyers.oninput = sellers.oninput = draw;
+    root.querySelector("button").onclick = function () { buyers.value = sellers.value = 0; draw(); };
+    draw();
+  }
+
+
+  function quizPool(topic) {
+    return state.data.challenge.questions.filter(function (q) {
+      return !topic || (q.topics || (postById(q.post) || {}).categories || []).includes(topic);
+    });
+  }
+
+  function renderChallenge() {
     var c = state.data.challenge;
-    var pool = shuffle(c.questions).slice(0, c.rounds || 10).map(function (q) {
+    document.title = "Quiz · " + state.data.site.title;
+    app.innerHTML = pageHead("Quiz", "Economics", c.intro, "Challenge") +
+      '<div class="container"><div class="game" id="game"><div class="game-intro">' +
+      '<label for="quiz-topic">Topic</label><select id="quiz-topic"><option value="">All topics</option>' +
+      topics().filter(function (t) { return quizPool(t).length; }).map(function (t) {
+        return '<option value="' + esc(t) + '">' + esc(t) + '</option>';
+      }).join("") + '</select>' +
+      '<label class="game-relax"><input type="checkbox" id="game-relax"> Study mode · no timer or points</label>' +
+      '<div class="game-rules" aria-live="polite"></div>' +
+      '<button class="btn game-start" id="game-start"></button><p class="game-hint"></p></div></div></div>';
+    var topic = document.getElementById("quiz-topic"), mode = document.getElementById("game-relax");
+    var start = document.getElementById("game-start");
+    mode.checked = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function update() {
+      var n = quizPool(topic.value).length, best = bestScore();
+      var stats = [[Math.min(n, c.rounds || 10), "questions"], [mode.checked ? "Off" : (c.seconds || 20) + " s", "timer per question"],
+        [n, "in question bank"], mode.checked || topic.value ? ["On", "explanations"] : [best ? best.toLocaleString("en") : "–", "personal best"]];
+      app.querySelector(".game-rules").innerHTML = stats.map(function (item) {
+        return '<div><strong>' + item[0] + '</strong><span>' + item[1] + '</span></div>';
+      }).join("");
+      start.textContent = mode.checked ? "Start studying" : "Start the challenge";
+      app.querySelector(".game-hint").textContent = (mode.checked ? "Read each explanation and try missed questions again." :
+        "Fast answers and streaks earn extra points. Only mixed timed rounds count towards your best.") + " Use A–D or 1–4.";
+    }
+    topic.onchange = mode.onchange = update;
+    update();
+    start.onclick = function () { startGame(topic.value, mode.checked); };
+  }
+
+  function startGame(topic, relaxed, mistakes) {
+    var c = state.data.challenge, source = mistakes || quizPool(topic);
+    var pool = shuffle(source).slice(0, c.rounds || 10).map(function (q) {
       var order = shuffle(q.options.map(function (_, i) { return i; }));
       return { q: q.q, options: order.map(function (i) { return q.options[i]; }), answer: order.indexOf(q.answer), explain: q.explain, post: q.post };
     });
-    var rx = document.getElementById("game-relax"), relaxed = rx ? rx.checked : (game && game.relaxed);
-    game = { qs: pool, i: 0, score: 0, streak: 0, right: 0, missed: [], secs: c.seconds || 20, timer: null, locked: false, left: 1, relaxed: !!relaxed };
+    game = { qs: pool, topic: topic, i: 0, score: 0, streak: 0, right: 0, missed: [], secs: c.seconds || 20, timer: null, locked: false, left: 1, relaxed: !!relaxed };
     showQuestion();
   }
 
@@ -694,7 +791,7 @@
     var g = game, q = g.qs[g.i], box = document.getElementById("game");
     if (!box) return;
     g.locked = false; g.left = g.relaxed ? 0.5 : 1;
-    box.innerHTML = '<div class="game-top"><span>Question ' + (g.i + 1) + " of " + g.qs.length + '</span><span class="game-streak" id="game-streak">' + (g.streak >= 2 ? g.streak + " in a row" : "") + '</span><span class="game-score">' + g.score.toLocaleString("en") + " pts</span></div>" +
+    box.innerHTML = '<div class="game-top"><span>Question ' + (g.i + 1) + " of " + g.qs.length + '</span><span class="game-streak" id="game-streak">' + (g.streak >= 2 ? g.streak + " in a row" : "") + '</span><span class="game-score">' + (g.relaxed ? "Practice" : g.score.toLocaleString("en") + " pts") + "</span></div>" +
       (g.relaxed ? "" : '<div class="game-timer"><div class="game-timer-track"><div class="game-timer-bar" id="game-bar"></div></div><span id="game-secs">' + g.secs + "</span></div>") +
       '<h2 class="game-q" tabindex="-1">' + esc(q.q) + "</h2>" +
       '<div class="game-answers">' + q.options.map(function (o, k) {
@@ -724,7 +821,7 @@
     var q = g.qs[g.i], ok = k === q.answer, pts = 0;
     if (ok) {
       g.streak++; g.right++;
-      pts = Math.round(500 + 500 * g.left) + (g.streak >= 2 ? Math.min(300, (g.streak - 1) * 100) : 0);
+      pts = g.relaxed ? 0 : Math.round(500 + 500 * g.left) + (g.streak >= 2 ? Math.min(300, (g.streak - 1) * 100) : 0);
       g.score += pts;
     } else { g.streak = 0; g.missed.push(q); }
     var box = document.getElementById("game");
@@ -735,35 +832,45 @@
     var post = q.post && postById(q.post);
     var after = document.getElementById("game-after");
     after.hidden = false;
-    after.innerHTML = '<div class="game-verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "Correct! +" + pts.toLocaleString("en") : (k === -1 ? "Time's up" : "Not quite")) + "</div>" +
+    after.innerHTML = '<div class="game-verdict ' + (ok ? "ok" : "no") + '">' + (ok ? (g.relaxed ? "Correct!" : "Correct! +" + pts.toLocaleString("en")) : (k === -1 ? "Time's up" : "Not quite")) + "</div>" +
+      (ok ? "" : '<p><strong>Correct answer · ' + esc(q.options[q.answer]) + '</strong></p>') +
       "<p>" + esc(q.explain || "") + (post ? ' <a class="link" href="#post-' + esc(post.id) + '" target="_blank" rel="noopener">From: ' + esc(post.title) + "</a>" : "") + "</p>" +
       '<button type="button" class="btn" id="game-next">' + (g.i + 1 < g.qs.length ? "Next question" : "See my result") + "</button>";
     var live = document.getElementById("game-live");
-    if (live) live.textContent = (ok ? "Correct! Plus " + pts + " points." : (k === -1 ? "Time's up." : "Not quite.")) + " The answer is: " + q.options[q.answer] + ".";
-    var top = box.querySelector(".game-score"); if (top) top.textContent = g.score.toLocaleString("en") + " pts";
+    if (live) live.textContent = (ok ? (g.relaxed ? "Correct!" : "Correct! Plus " + pts + " points.") : (k === -1 ? "Time's up." : "Not quite.")) + " The answer is: " + q.options[q.answer] + ".";
+    var top = box.querySelector(".game-score"); if (top && !g.relaxed) top.textContent = g.score.toLocaleString("en") + " pts";
     var st = document.getElementById("game-streak"); if (st) st.textContent = g.streak >= 2 ? g.streak + " in a row" : "";
     var next = document.getElementById("game-next"); next.focus({ preventScroll: true });
+    after.scrollIntoView({ block: "nearest" });
     next.addEventListener("click", function () { g.i++; if (g.i < g.qs.length) showQuestion(); else showResult(); });
   }
 
   function showResult() {
     var g = game, box = document.getElementById("game"), n = g.qs.length, ratio = g.right / n;
-    var prev = bestScore(); saveBest(g.score);
+    var ranked = !g.relaxed && !g.topic;
+    var prev = ranked ? bestScore() : 0;
+    if (ranked) saveBest(g.score);
     var rank = ratio >= 0.9 ? "Chief Economist" : ratio >= 0.7 ? "Economist" : ratio >= 0.5 ? "Analyst" : ratio >= 0.3 ? "Intern" : "Rookie";
-    box.innerHTML = '<div class="game-result"><div class="eyebrow">Your result</div><div class="game-final">' + g.score.toLocaleString("en") + "<span>points</span></div>" +
+    box.innerHTML = '<div class="game-result"><div class="eyebrow">Your result</div><div class="game-final">' + (g.relaxed ? g.right + "/" + n : g.score.toLocaleString("en") + "<span>points</span>") + "</div>" +
       '<div class="game-rank">' + rank + " · " + g.right + " of " + n + " correct</div>" +
-      (g.score > prev ? '<div class="game-best">New personal best!</div>' : prev ? '<div class="game-best muted">Your best: ' + prev.toLocaleString("en") + "</div>" : "") +
+      (ranked && g.score > prev ? '<div class="game-best">New personal best!</div>' : prev ? '<div class="game-best muted">Your best: ' + prev.toLocaleString("en") + "</div>" : "") +
       (g.missed.length ? '<div class="game-review"><div class="side-label">Worth another look</div><ul>' + g.missed.map(function (q) {
         return "<li><strong>" + esc(q.q) + "</strong><span>" + esc(q.options[q.answer]) + "</span></li>";
       }).join("") + "</ul></div>" : "") +
-      '<div class="game-actions"><button type="button" class="btn" id="game-again">Play again</button><a class="link" href="#posts">Browse the assignments</a></div></div>';
+      '<div class="game-actions"><button type="button" class="btn" id="game-again">Play again</button>' +
+      (g.missed.length ? '<button class="btn" id="retry">Practise mistakes</button>' : "") +
+      '<button class="btn" id="settings">Change topic</button><a class="link" href="#posts">Browse the assignments</a></div></div>';
     game = null;
     gameIntoView();
-    document.getElementById("game-again").addEventListener("click", startGame);
+    document.getElementById("game-again").onclick = function () { startGame(g.topic, g.relaxed); };
+    document.getElementById("settings").onclick = function () { renderChallenge(); gameIntoView(); };
+    if (g.missed.length) document.getElementById("retry").onclick = function () { startGame(g.topic, true, g.missed); };
   }
   document.addEventListener("keydown", function (e) {
     if (!game || game.locked || /input|textarea|select/i.test((e.target && e.target.tagName) || "")) return;
-    var k = "1234".indexOf(e.key); if (k > -1 && k < game.qs[game.i].options.length) answer(k);
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    var k = "1234".indexOf(e.key);
+    if (k < 0) k = LETTERS.indexOf(e.key.toUpperCase()); if (k > -1 && k < game.qs[game.i].options.length) answer(k);
   });
 
   /* ---------- feedback ---------- */
@@ -811,6 +918,7 @@
     stopChallengeTimer(); game = null; stopHomeFx(); state.glossaryLetter = ""; setMenu(false);
     document.title = (state.data.site && state.data.site.title) || "Economics";
     if (h.indexOf("post-") === 0) { page = "posts"; renderPost(h.slice(5)); }
+    else if (h === "market") { page = "posts"; renderPost("how-the-economy-works"); }
     else if (h === "making-of") { page = "making-of"; renderMakingOf(); }
     else if (h === "glossary") { page = "glossary"; renderGlossaryPage(); }
     else if (h === "about") { page = "about"; renderAbout(); }
@@ -832,6 +940,14 @@
     });
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     setupReveal();
+    if (h === "market") {
+      var chart = document.getElementById("market");
+      if (chart) {
+        chart.tabIndex = -1;
+        chart.focus({ preventScroll: true });
+        chart.scrollIntoView({ behavior: "instant" });
+      }
+    }
     document.getElementById("progress").style.transform = "scaleX(0)";
   }
 
@@ -847,7 +963,7 @@
     });
   }
 
-  fetch("posts.json", { cache: "no-store" })
+  fetch("posts.json")
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(start)
     .catch(function (err) {

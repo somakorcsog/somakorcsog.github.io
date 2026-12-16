@@ -60,6 +60,10 @@
           "captions": "media/aristotle.en.vtt"
         },
         {
+          "type": "reflection",
+          "content": "Aristotle’s example of a shoe helped me understand the difference between use value and exchange value. I can wear the shoe or trade it for something else."
+        },
+        {
           "type": "quiz",
           "title": "Test yourself",
           "questions": [
@@ -94,14 +98,16 @@
             "- Stanford Encyclopedia of Philosophy: \"Aristotle\" and \"Aristotle's Political Theory\"",
             "- Encyclopaedia Britannica: \"Aristotle\"",
             "- Joseph A. Schumpeter, *History of Economic Analysis* (1954)",
-            "- Karl Polanyi, \"Aristotle Discovers the Economy\" (1957)"
+            "- Karl Polanyi, \"Aristotle Discovers the Economy\" (1957)",
+            "- [Portrait of Aristotle](https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg), photo by Jastrow (2006), public domain."
           ]
         }
-      ]
+      ],
+      "preview": "media/bust.jpg"
     },
     {
       "id": "interview-three-excursions",
-      "title": "Interview",
+      "title": "Interview: Three Economics Excursions in Vienna",
       "date": "2026-11-12",
       "categories": [
         "Excursions & Events",
@@ -141,9 +147,14 @@
             "- **FMA breakfast at WU:** young people are more and more often targeted by scams like fake online investments. The Federal Criminal Police Office showed real examples.",
             "- **In one sentence:** economics isn't just theory. It decides what we pay for energy, how safe our money is and what jobs we will have."
           ]
+        },
+        {
+          "type": "reflection",
+          "content": "Comparing the three trips, I noticed how often we talked about trust in money and banks."
         }
       ],
-      "countAsExcursion": false
+      "countAsExcursion": false,
+      "preview": "media/interview.jpg"
     },
     {
       "id": "money-laundering-danske-bank",
@@ -196,6 +207,10 @@
           ]
         },
         {
+          "type": "reflection",
+          "content": "The Danske Bank case made me realise why it matters when someone inside a bank speaks up."
+        },
+        {
           "type": "quiz",
           "title": "Test yourself",
           "questions": [
@@ -236,7 +251,8 @@
         "big": "€200 bn",
         "small": "through one small bank branch in Estonia",
         "tone": "graphite"
-      }
+      },
+      "preview": "media/bank.svg"
     },
     {
       "id": "memecoins-explained",
@@ -284,6 +300,10 @@
           "content": "Don't buy a coin just because everyone is talking about it."
         },
         {
+          "type": "reflection",
+          "content": "I wouldn’t judge a coin’s value by a rising price alone."
+        },
+        {
           "type": "quiz",
           "title": "Test yourself",
           "questions": [
@@ -314,7 +334,8 @@
         "big": "21 M",
         "small": "Bitcoin's limit. Many memecoins have billions.",
         "tone": "sky"
-      }
+      },
+      "preview": "media/coins.svg"
     },
     {
       "id": "gewinn-fair-2026",
@@ -449,13 +470,18 @@
             "- Use your full potential",
             "- Get rich"
           ]
+        },
+        {
+          "type": "reflection",
+          "content": "Even when I use AI, I want to keep thinking things through for myself."
         }
       ],
       "coverArt": {
         "big": "GEWINN",
         "small": "Three talks, one afternoon",
         "tone": "green"
-      }
+      },
+      "preview": "media/fair.svg"
     },
     {
       "id": "wu-vienna-fma-breakfast",
@@ -476,7 +502,7 @@
         },
         {
           "type": "image",
-          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Campus_WU_LC_D1_TC_DSC_1440w.jpg/1280px-Campus_WU_LC_D1_TC_DSC_1440w.jpg",
+          "src": "media/wu.jpg",
           "alt": "Library and Learning Center on the WU Vienna campus",
           "caption": "The Library & Learning Center on the WU campus in Vienna. Photo: Pezi, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Campus_WU_LC_D1_TC_DSC_1440w.jpg)"
         },
@@ -506,13 +532,18 @@
             "- **10:20** _On the trail of fraud:_ what students can (and should) recognise. Alexander Pittesser (BHAK10, WU Vienna)",
             "- **11:00** Discussion with rolls and refreshments"
           ]
+        },
+        {
+          "type": "reflection",
+          "content": "I take scams more seriously now that I know some fraudsters specifically target teenagers."
         }
       ],
       "coverArt": {
         "big": "WU × FMA",
         "small": "3rd Financial Education Breakfast",
         "tone": "sand"
-      }
+      },
+      "preview": "media/wu.jpg"
     },
     {
       "id": "how-the-economy-works",
@@ -583,6 +614,13 @@
           ]
         },
         {
+          "type": "market"
+        },
+        {
+          "type": "reflection",
+          "content": "Drawing the circular flow helped me follow the money as it moves between households and firms."
+        },
+        {
           "type": "quiz",
           "title": "Test yourself",
           "questions": [
@@ -618,7 +656,8 @@
             }
           ]
         }
-      ]
+      ],
+      "preview": "media/wb-supply-demand.jpg"
     },
     {
       "id": "oenb-debate-competitiveness",
@@ -641,7 +680,7 @@
         },
         {
           "type": "image",
-          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Alsergrund_%28Wien%29_-_Hauptgeb%C3%A4ude_der_%C3%96sterreichischen_Nationalbank.JPG/1280px-Alsergrund_%28Wien%29_-_Hauptgeb%C3%A4ude_der_%C3%96sterreichischen_Nationalbank.JPG",
+          "src": "media/oenb.jpg",
           "alt": "Main building of the Austrian National Bank in Vienna",
           "caption": "The main building of the Austrian National Bank (OeNB) in Vienna. Photo: C. Stadler/Bwag, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alsergrund_%28Wien%29_-_Hauptgeb%C3%A4ude_der_%C3%96sterreichischen_Nationalbank.JPG)"
         },
@@ -714,13 +753,18 @@
             "### Hidden champions",
             "Austria has many **hidden champions**: companies that most people have never heard of, but that produce a lot and are often world market leaders in a small niche. The panel discussed how important these firms are for Austria's economy and jobs."
           ]
+        },
+        {
+          "type": "reflection",
+          "content": "What interests me most about the digital euro is how it would protect my privacy."
         }
       ],
       "coverArt": {
         "big": "OeNB",
         "small": "Competitiveness, prosperity, quality of life",
         "tone": "red"
-      }
+      },
+      "preview": "media/oenb.jpg"
     }
   ],
   "topicImages": {
@@ -1056,7 +1100,7 @@
   },
   "challenge": {
     "title": "Economics Challenge",
-    "intro": "Ten quick questions from my assignments.",
+    "intro": "Choose a topic or try a mix of questions.",
     "seconds": 20,
     "rounds": 10,
     "questions": [
@@ -1070,7 +1114,11 @@
         ],
         "answer": 1,
         "explain": "From 2007 to 2015, mostly from foreign customers.",
-        "post": "money-laundering-danske-bank"
+        "post": "money-laundering-danske-bank",
+        "topics": [
+          "Money",
+          "International"
+        ]
       },
       {
         "q": "Roughly how much did Danske Bank have to pay in the USA in 2022?",
@@ -1082,7 +1130,11 @@
         ],
         "answer": 2,
         "explain": "It pleaded guilty and paid around 2 billion US dollars.",
-        "post": "money-laundering-danske-bank"
+        "post": "money-laundering-danske-bank",
+        "topics": [
+          "Money",
+          "International"
+        ]
       },
       {
         "q": "What is a whistleblower?",
@@ -1094,7 +1146,10 @@
         ],
         "answer": 1,
         "explain": "Howard Wilkinson was the whistleblower in the Danske Bank case.",
-        "post": "money-laundering-danske-bank"
+        "post": "money-laundering-danske-bank",
+        "topics": [
+          "Money"
+        ]
       },
       {
         "q": "Why do criminals need a bank for money laundering?",
@@ -1106,7 +1161,10 @@
         ],
         "answer": 1,
         "explain": "Moving money through the system makes it look like it has a legal source.",
-        "post": "money-laundering-danske-bank"
+        "post": "money-laundering-danske-bank",
+        "topics": [
+          "Money"
+        ]
       },
       {
         "q": "What makes Bitcoin different from most memecoins?",
@@ -1118,7 +1176,11 @@
         ],
         "answer": 1,
         "explain": "Bitcoin's fixed supply is why many people call it digital gold.",
-        "post": "memecoins-explained"
+        "post": "memecoins-explained",
+        "topics": [
+          "Markets",
+          "Money"
+        ]
       },
       {
         "q": "Buying something only because you hope its price will rise quickly is called…",
@@ -1130,7 +1192,10 @@
         ],
         "answer": 1,
         "explain": "Memecoins are mostly about speculation.",
-        "post": "memecoins-explained"
+        "post": "memecoins-explained",
+        "topics": [
+          "Markets"
+        ]
       },
       {
         "q": "Which of these is an example of a memecoin from the post?",
@@ -1142,7 +1207,11 @@
         ],
         "answer": 1,
         "explain": "PepeCoin and Banana Coin started as internet jokes.",
-        "post": "memecoins-explained"
+        "post": "memecoins-explained",
+        "topics": [
+          "Markets",
+          "Money"
+        ]
       },
       {
         "q": "In GDP = C + I + G + (X − M), what does M stand for?",
@@ -1154,7 +1223,11 @@
         ],
         "answer": 1,
         "explain": "X are exports and M are imports.",
-        "post": "how-the-economy-works"
+        "post": "how-the-economy-works",
+        "topics": [
+          "Business Cycles",
+          "International"
+        ]
       },
       {
         "q": "What is scarcity?",
@@ -1166,7 +1239,10 @@
         ],
         "answer": 1,
         "explain": "Scarcity is the starting point of economics.",
-        "post": "how-the-economy-works"
+        "post": "how-the-economy-works",
+        "topics": [
+          "Markets"
+        ]
       },
       {
         "q": "In the circular flow, what do households give firms?",
@@ -1178,7 +1254,10 @@
         ],
         "answer": 1,
         "explain": "Households supply work and buy goods; firms pay wages and sell products.",
-        "post": "how-the-economy-works"
+        "post": "how-the-economy-works",
+        "topics": [
+          "Markets"
+        ]
       },
       {
         "q": "What usually happens to unemployment in a recession?",
@@ -1190,7 +1269,10 @@
         ],
         "answer": 1,
         "explain": "When the economy shrinks, firms hire less.",
-        "post": "how-the-economy-works"
+        "post": "how-the-economy-works",
+        "topics": [
+          "Business Cycles"
+        ]
       },
       {
         "q": "Inflation means that…",
@@ -1202,7 +1284,11 @@
         ],
         "answer": 1,
         "explain": "A general rise in prices.",
-        "post": "how-the-economy-works"
+        "post": "how-the-economy-works",
+        "topics": [
+          "Money",
+          "Business Cycles"
+        ]
       },
       {
         "q": "At the GEWINN fair, which sector was named the main reason for Austria's weak growth?",
@@ -1214,7 +1300,11 @@
         ],
         "answer": 1,
         "explain": "The construction boom has ended.",
-        "post": "gewinn-fair-2026"
+        "post": "gewinn-fair-2026",
+        "topics": [
+          "Business Cycles",
+          "Excursions & Events"
+        ]
       },
       {
         "q": "How much higher are China's goods exports than five years ago, according to the talk?",
@@ -1226,7 +1316,11 @@
         ],
         "answer": 2,
         "explain": "Europe's exports are about 10% lower in the same period.",
-        "post": "gewinn-fair-2026"
+        "post": "gewinn-fair-2026",
+        "topics": [
+          "International",
+          "Excursions & Events"
+        ]
       },
       {
         "q": "Roughly how much of the world's goods are produced in China?",
@@ -1238,7 +1332,11 @@
         ],
         "answer": 2,
         "explain": "And every third service comes from the USA.",
-        "post": "gewinn-fair-2026"
+        "post": "gewinn-fair-2026",
+        "topics": [
+          "International",
+          "Excursions & Events"
+        ]
       },
       {
         "q": "Which two reasons were given for rising interest rates?",
@@ -1250,7 +1348,12 @@
         ],
         "answer": 1,
         "explain": "Energy-driven inflation plus debt, much of it for AI investment.",
-        "post": "gewinn-fair-2026"
+        "post": "gewinn-fair-2026",
+        "topics": [
+          "Money",
+          "Business Cycles",
+          "Excursions & Events"
+        ]
       },
       {
         "q": "According to Gerald Hörhan, what is the biggest financial mistake of the middle class?",
@@ -1262,7 +1365,11 @@
         ],
         "answer": 1,
         "explain": "He suggested buying small flats to rent out instead.",
-        "post": "gewinn-fair-2026"
+        "post": "gewinn-fair-2026",
+        "topics": [
+          "Money",
+          "Excursions & Events"
+        ]
       },
       {
         "q": "What does the OeNB stand for?",
@@ -1274,7 +1381,11 @@
         ],
         "answer": 0,
         "explain": "Oesterreichische Nationalbank, part of the Eurosystem.",
-        "post": "oenb-debate-competitiveness"
+        "post": "oenb-debate-competitiveness",
+        "topics": [
+          "Money",
+          "Excursions & Events"
+        ]
       },
       {
         "q": "Who would issue a digital euro?",
@@ -1286,7 +1397,12 @@
         ],
         "answer": 1,
         "explain": "It would be a digital form of cash from the ECB.",
-        "post": "oenb-debate-competitiveness"
+        "post": "oenb-debate-competitiveness",
+        "topics": [
+          "Money",
+          "International",
+          "Excursions & Events"
+        ]
       },
       {
         "q": "One hope for the digital euro is that Europe becomes less dependent on…",
@@ -1298,7 +1414,12 @@
         ],
         "answer": 1,
         "explain": "Such as Visa, Mastercard or PayPal.",
-        "post": "oenb-debate-competitiveness"
+        "post": "oenb-debate-competitiveness",
+        "topics": [
+          "Money",
+          "International",
+          "Excursions & Events"
+        ]
       },
       {
         "q": "What are hidden champions?",
@@ -1310,7 +1431,11 @@
         ],
         "answer": 1,
         "explain": "Austria has many of them.",
-        "post": "oenb-debate-competitiveness"
+        "post": "oenb-debate-competitiveness",
+        "topics": [
+          "International",
+          "Excursions & Events"
+        ]
       },
       {
         "q": "What does the FMA do?",
@@ -1322,7 +1447,11 @@
         ],
         "answer": 1,
         "explain": "The Financial Market Authority supervises banks, insurers and more.",
-        "post": "wu-vienna-fma-breakfast"
+        "post": "wu-vienna-fma-breakfast",
+        "topics": [
+          "Money",
+          "Excursions & Events"
+        ]
       },
       {
         "q": "Which topic was the focus of the 3rd Financial Education Breakfast?",
@@ -1334,7 +1463,11 @@
         ],
         "answer": 1,
         "explain": "Young people are more and more often targeted by fraudsters.",
-        "post": "wu-vienna-fma-breakfast"
+        "post": "wu-vienna-fma-breakfast",
+        "topics": [
+          "Money",
+          "Excursions & Events"
+        ]
       },
       {
         "q": "A shell company is…",
@@ -1346,7 +1479,10 @@
         ],
         "answer": 1,
         "explain": "Shell companies were used in the Danske Bank case.",
-        "post": "money-laundering-danske-bank"
+        "post": "money-laundering-danske-bank",
+        "topics": [
+          "Money"
+        ]
       },
       {
         "q": "Which topic was debated at the OeNB?",
@@ -1358,7 +1494,11 @@
         ],
         "answer": 0,
         "explain": "The OeNB panel discussed whether competitiveness, prosperity and quality of life can go together.",
-        "post": "interview-three-excursions"
+        "post": "interview-three-excursions",
+        "topics": [
+          "International",
+          "Excursions & Events"
+        ]
       },
       {
         "q": "What was said at the GEWINN fair about the economic outlook?",
@@ -1370,7 +1510,11 @@
         ],
         "answer": 1,
         "explain": "Despite a weak construction sector, the outlook was more growth and lower inflation, with AI pushing investment.",
-        "post": "interview-three-excursions"
+        "post": "interview-three-excursions",
+        "topics": [
+          "Business Cycles",
+          "Excursions & Events"
+        ]
       },
       {
         "q": "Which group was shown to be increasingly targeted by investment scams at the FMA breakfast?",
@@ -1382,7 +1526,11 @@
         ],
         "answer": 2,
         "explain": "Young people are more and more often targeted, for example by fake online investments.",
-        "post": "interview-three-excursions"
+        "post": "interview-three-excursions",
+        "topics": [
+          "Money",
+          "Excursions & Events"
+        ]
       },
       {
         "q": "Which two kinds of value did Aristotle describe using the example of a shoe?",
@@ -1394,7 +1542,11 @@
         ],
         "answer": 0,
         "explain": "A shoe can be worn (use value) or traded (exchange value).",
-        "post": "aristotle-economist-portrait"
+        "post": "aristotle-economist-portrait",
+        "topics": [
+          "Markets",
+          "Economic Thought"
+        ]
       },
       {
         "q": "Who was Aristotle's famous student?",
@@ -1406,7 +1558,10 @@
         ],
         "answer": 1,
         "explain": "From 343 BC Aristotle taught the young Alexander the Great.",
-        "post": "aristotle-economist-portrait"
+        "post": "aristotle-economist-portrait",
+        "topics": [
+          "Economic Thought"
+        ]
       },
       {
         "q": "Which Viennese economist explained value with marginal utility?",
@@ -1418,7 +1573,11 @@
         ],
         "answer": 2,
         "explain": "Carl Menger founded the Austrian School in 1871.",
-        "post": "aristotle-economist-portrait"
+        "post": "aristotle-economist-portrait",
+        "topics": [
+          "Markets",
+          "Economic Thought"
+        ]
       }
     ]
   }

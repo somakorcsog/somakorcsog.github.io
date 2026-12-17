@@ -27,7 +27,6 @@ h1, h2, h3, .row-title, .footer-title, .game-q, .glance-stats .num { font-family
 .home-hero h1 .hero-name { font-style: italic; font-weight: 400; color: var(--gold) !important; font-size: clamp(2.2rem, 5vw, 4.4rem); }
 .hero-kicker { text-transform: uppercase; letter-spacing: 3px; font-size: 13px; color: var(--gold); font-weight: 700; }
 .home-hero .hero-sub { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; line-height: 1.4; }
-.hero-field { opacity: .55; }
 .btn { border-radius: 2px; text-transform: uppercase; letter-spacing: 1.4px; font-size: 14px; font-weight: 700; padding: 14px 24px; }
 .link { font-weight: 700; }
 

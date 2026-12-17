@@ -234,7 +234,7 @@ body { font-size: 18.5px; }
   .home-hero {
     min-height: calc(100vh - 51px);
     min-height: calc(100dvh - 51px);
-    padding-block: 60px;
+    padding-block: 41px 79px;
     align-content: center;
   }
   .hero-scroll {

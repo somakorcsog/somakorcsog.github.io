@@ -1,0 +1,23 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500">
+  <rect width="920" height="500" fill="#14213d"/>
+  <defs>
+    <g id="pin"><path d="M-4 0H4L3 225 0 252 -3 225Z" fill="#ede6d7"/><circle r="12" fill="#e7bd6e"/><circle cx="-3" cy="-4" r="4" fill="#fff6dc"/></g>
+  </defs>
+  <g transform="translate(697 350)">
+    <circle r="128" fill="none" stroke="#e7bd6e" opacity=".4"/>
+    <g transform="translate(0 60)">
+      <use href="#pin" transform="rotate(-38) translate(0 -320)"/>
+      <use href="#pin" transform="rotate(-30) translate(0 -320)"/>
+      <use href="#pin" transform="rotate(-22) translate(0 -320)"/>
+      <use href="#pin" transform="rotate(-14) translate(0 -320)"/>
+      <use href="#pin" transform="rotate(-6) translate(0 -320)"/>
+      <use href="#pin" transform="rotate(2) translate(0 -320)"/>
+      <use href="#pin" transform="rotate(10) translate(0 -320)"/>
+      <use href="#pin" transform="rotate(18) translate(0 -320)"/>
+      <use href="#pin" transform="rotate(26) translate(0 -320)"/>
+      <use href="#pin" transform="rotate(34) translate(0 -320)"/>
+    </g>
+  </g>
+  <text x="54" y="329" font-family="Georgia,serif" font-weight="bold" font-size="100" fill="#faf4e5">48,000+</text>
+  <text x="60" y="400" font-family="Arial,sans-serif" font-size="31" fill="#efcf8b">Pins per day · Ten workers</text>
+</svg>

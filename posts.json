@@ -34,6 +34,63 @@
   },
   "posts": [
     {
+      "id": "adam-smith-division-of-labour",
+      "title": "Adam Smith and the Division of Labour",
+      "date": "2026-12-17",
+      "categories": [
+        "Economic Thought",
+        "Markets"
+      ],
+      "excerpt": "Why are some countries richer than others? My handwritten summary of Adam Smith’s pin factory example from The Wealth of Nations.",
+      "blocks": [
+        {
+          "type": "notes",
+          "label": "Assignment",
+          "content": "Why are some countries richer than others? Summarise Adam Smith’s explanation by hand, using the example of the pin factory from Chapter I of *The Wealth of Nations* (1776)."
+        },
+        {
+          "type": "image",
+          "src": "media/smith-labour.jpg",
+          "alt": "Handwritten summary explaining how ten workers shared about 18 tasks and made over 48,000 pins in one day. Specialisation can increase output per person and improve living standards.",
+          "caption": "[Open the handwritten summary at full size](media/smith-labour.jpg)"
+        },
+        {
+          "type": "quote",
+          "content": "One man draws out the wire, another straights it, a third cuts it, a fourth points it […]",
+          "author": "Adam Smith, The Wealth of Nations, Chapter I, “Of the Division of Labour”, p. 11"
+        },
+        {
+          "type": "quiz",
+          "title": "The pin factory",
+          "questions": [
+            {
+              "q": "How can the division of labour contribute to a higher standard of living?",
+              "options": [
+                "Workers have to work longer hours.",
+                "Workers can produce more goods in the same amount of time.",
+                "All countries earn the same income.",
+                "Each worker makes the entire product alone."
+              ],
+              "answer": 1,
+              "explain": "With practice, workers can get faster at their tasks. Higher output per person can help raise incomes and living standards."
+            },
+            {
+              "q": "Ten workers make 48,000 pins together in a day. What does 4,800 represent?",
+              "options": [
+                "The total for the whole factory",
+                "The number of steps in pin making",
+                "The output of an untrained worker alone",
+                "The approximate daily output per worker on average"
+              ],
+              "answer": 3,
+              "explain": "Dividing 48,000 pins by ten workers gives 4,800. The workers shared the tasks, so no one made that many complete pins alone."
+            }
+          ]
+        }
+      ],
+      "preview": "media/smith-pins.svg"
+    },
+    {
       "id": "aristotle-economist-portrait",
       "title": "Aristotle: Portrait of an Economist",
       "date": "2026-12-10",
@@ -813,6 +870,11 @@
       "post": "gewinn-fair-2026"
     },
     {
+      "term": "Division of labour",
+      "definition": "Splitting the work of making a product into separate tasks shared by different workers.",
+      "post": "adam-smith-division-of-labour"
+    },
+    {
       "term": "Exchange value",
       "definition": "What a good can be traded for on the market.",
       "post": "aristotle-economist-portrait"
@@ -891,6 +953,11 @@
       "term": "Shell company",
       "definition": "A company that exists only on paper and has no real business activity.",
       "post": "money-laundering-danske-bank"
+    },
+    {
+      "term": "Specialisation",
+      "definition": "Focusing on a particular task, such as cutting wire, to become more skilled at it.",
+      "post": "adam-smith-division-of-labour"
     },
     {
       "term": "Speculation",
@@ -1095,6 +1162,10 @@
       {
         "label": "Presentation video",
         "text": "Here is my voice recording. Put it together with the presentation, make the audio as good as possible, add subtitles that can be turned on and off, and put the video on the Aristotle assignment instead of the long text."
+      },
+      {
+        "label": "Adam Smith and the division of labour",
+        "text": "Help me summarise the extract from The Wealth of Nations in English and explain why some countries are richer than others. Add a photo of my handwritten summary to the portfolio."
       }
     ]
   },
@@ -1577,6 +1648,38 @@
         "topics": [
           "Markets",
           "Economic Thought"
+        ]
+      },
+      {
+        "q": "How can the division of labour contribute to a higher standard of living?",
+        "options": [
+          "Workers have to work longer hours.",
+          "Workers can produce more goods in the same amount of time.",
+          "All countries earn the same income.",
+          "Each worker makes the entire product alone."
+        ],
+        "answer": 1,
+        "explain": "With practice, workers can get faster at their tasks. Higher output per person can help raise incomes and living standards.",
+        "post": "adam-smith-division-of-labour",
+        "topics": [
+          "Economic Thought",
+          "Markets"
+        ]
+      },
+      {
+        "q": "Ten workers make 48,000 pins together in a day. What does 4,800 represent?",
+        "options": [
+          "The total for the whole factory",
+          "The number of steps in pin making",
+          "The output of an untrained worker alone",
+          "The approximate daily output per worker on average"
+        ],
+        "answer": 3,
+        "explain": "Dividing 48,000 pins by ten workers gives 4,800. The workers shared the tasks, so no one made that many complete pins alone.",
+        "post": "adam-smith-division-of-labour",
+        "topics": [
+          "Economic Thought",
+          "Markets"
         ]
       }
     ]

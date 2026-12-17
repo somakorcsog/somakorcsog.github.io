@@ -240,9 +240,11 @@
       '<p class="hero-sub">Assignments, videos, interviews and excursions from my Economics class.</p>' +
       (lastUpdated() ? '<p class="hero-updated">Last updated ' + esc(lastUpdated()) + "</p>" : "") +
       '<div class="hero-actions"><a class="btn" href="#posts">View all ' + all.length + " assignments</a></div></div>" +
-      (all[0] ? spotlight(all[0]) : "") + "</section></div>";
+      (all[0] ? spotlight(all[0]) : "") + "</section>" +
+      (earlier.length ? '<button type="button" class="hero-scroll" aria-label="Scroll to earlier assignments" aria-controls="earlier-title">' +
+        '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></button>' : "") + "</div>";
 
-    h += '<section class="home-block container">' + (earlier.length ? '<div class="block-head"><h2>Earlier assignments</h2></div>' +
+    h += '<section class="home-block container">' + (earlier.length ? '<div class="block-head"><h2 id="earlier-title" tabindex="-1">Earlier assignments</h2></div>' +
       '<div class="rows">' + earlier.map(row).join("") + "</div>" : "") +
       '<nav class="topic-row" aria-label="Topics"><span class="topic-row-label">Topics:</span>' + topics().map(function (cat) {
         return '<a href="#topic-' + slug(cat) + '">' + esc(cat) + ' <span>' + (c[cat] || 0) + "</span></a>";
@@ -253,6 +255,12 @@
       ' · <a href="#market">supply and demand simulator</a>' +
       (mo && mo.prompts ? ' · <a href="#making-of">how I built it</a>' : "") + "</p></section>";
     app.innerHTML = h;
+    var arrow = app.querySelector(".hero-scroll");
+    if (arrow) arrow.addEventListener("click", function () {
+      var heading = document.getElementById("earlier-title");
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: "start" });
+    });
   }
 
   /* The newest assignment, shown large in the hero */
